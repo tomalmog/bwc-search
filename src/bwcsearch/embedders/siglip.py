@@ -35,7 +35,7 @@ class SiglipEmbedder:
             batch = [Image.open(p).convert("RGB") for p in paths[i : i + self.batch_size]]
             inputs = self.processor(images=batch, return_tensors="pt").to(self.device)
             with torch.no_grad():
-                feats = self.model.get_image_features(**inputs)
+                feats = _tensor(self.model.get_image_features(**inputs))
             chunks.append(feats.cpu().float().numpy())
         return np.vstack(chunks)
 
@@ -46,5 +46,12 @@ class SiglipEmbedder:
             text=queries, return_tensors="pt", padding="max_length", max_length=64, truncation=True
         ).to(self.device)
         with torch.no_grad():
-            feats = self.model.get_text_features(**inputs)
+            feats = _tensor(self.model.get_text_features(**inputs))
         return feats.cpu().float().numpy()
+
+
+def _tensor(out):
+    """transformers 5.x returns a ModelOutput from get_*_features; 4.x a tensor."""
+    if hasattr(out, "pooler_output"):
+        return out.pooler_output
+    return out

@@ -24,14 +24,17 @@ You are verifying a search result over police body-worn camera footage.
 Search query: "{query}"
 {checks}
 Below are frames sampled from a candidate segment ({span} of video {video}), plus the
-audio transcript of that span:
+audio transcript of that span and its immediate surroundings:
 ---
 {transcript}
 ---
 
-Does this segment ACTUALLY match the query? Be strict: reject look-alikes (e.g. hands held
-behind a back is not handcuffing unless cuffs are visible; radio audio is not a person
-shouting on scene). Reply with JSON only:
+Does this segment ACTUALLY match the query? Judge the query on its own terms:
+- A visual query needs visual evidence; a spoken/audio query is satisfied by the transcript
+  alone — do not demand visual proof of something said.
+- Be strict about look-alikes: hands held behind a back is not handcuffing unless cuffs are
+  visible; radio audio is not a person shouting on scene.
+Reply with JSON only:
 {{"match": true/false, "confidence": 0.0-1.0, "reason": "one sentence citing what you see/hear"}}
 """
 
@@ -68,9 +71,7 @@ class VLMVerifyReranker:
 
     def _verify(self, query: str, seg: Segment) -> dict:
         frames = self._segment_frames(seg)
-        transcript = "\n".join(
-            f"[{d.timespan()}] {d.text}" for d in seg.evidence if d.modality == "transcript"
-        ) or "(no speech in this span)"
+        transcript = self._transcript_context(seg) or "(no speech in this span)"
         checks = ""
         if self.checks:
             checks = "Conditions that must ALL hold:\n" + "\n".join(f"- {c}" for c in self.checks) + "\n"
@@ -84,6 +85,22 @@ class VLMVerifyReranker:
         return {"match": bool(data.get("match")),
                 "confidence": float(data.get("confidence", 0.0)),
                 "reason": str(data.get("reason", ""))}
+
+    def _transcript_context(self, seg: Segment, pad_s: float = 20.0) -> str:
+        """Transcript of the segment plus `pad_s` of surroundings, from the doc
+        store — a 2-second retrieval sliver is not enough context to judge."""
+        from ..store import DocStore
+        from pathlib import Path
+
+        if not hasattr(self, "_docs"):
+            self._docs = DocStore(Path(self.data_dir) / "docs.jsonl")
+        t0, t1 = seg.t_start - pad_s, seg.t_end + pad_s
+        lines = [
+            f"[{d.timespan()}] {d.text}"
+            for d in sorted(self._docs.by_modality("transcript"), key=lambda d: d.t_start)
+            if d.video_id == seg.video_id and d.t_end > t0 and d.t_start < t1
+        ]
+        return "\n".join(lines[:60])
 
     def _segment_frames(self, seg: Segment) -> list:
         """Prefer frames already extracted at ingest; they carry exact timestamps."""
