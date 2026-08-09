@@ -22,6 +22,14 @@ EVENT_PROMPTS = {
     "dog": "a dog barking aggressively",
     "glass": "glass breaking or shattering",
 }
+# Null classes absorb ordinary audio so softmax can't force an event out of
+# nothing — a window only becomes a Doc when a target class beats these too.
+NULL_PROMPTS = {
+    "_speech": "people talking in a calm normal voice",
+    "_quiet": "quiet background noise and silence",
+    "_traffic": "road noise, wind, and traffic",
+    "_radio": "distorted police radio chatter",
+}
 WINDOW_S = 5.0
 
 
@@ -36,7 +44,8 @@ class ClapTagger:
         self.processor = ClapProcessor.from_pretrained(model)
         self.threshold = threshold
         with torch.no_grad():
-            inputs = self.processor(text=list(EVENT_PROMPTS.values()), return_tensors="pt",
+            all_prompts = {**EVENT_PROMPTS, **NULL_PROMPTS}
+            inputs = self.processor(text=list(all_prompts.values()), return_tensors="pt",
                                     padding=True)
             self.text_emb = _norm(_tensor(self.model.get_text_features(**inputs)).numpy())
 
@@ -52,24 +61,25 @@ class ClapTagger:
             sr = 48000
         win = int(WINDOW_S * sr)
         docs = []
-        names = list(EVENT_PROMPTS)
+        names = list(EVENT_PROMPTS) + list(NULL_PROMPTS)
         for i in range(0, len(wav) - win // 2, win):
             clip = wav[i : i + win]
-            inputs = self.processor(audios=clip, sampling_rate=sr, return_tensors="pt")
+            inputs = self.processor(audio=clip, sampling_rate=sr, return_tensors="pt")
             with self.torch.no_grad():
                 a = _norm(_tensor(self.model.get_audio_features(**inputs)).numpy())
             sims = (a @ self.text_emb.T)[0]
             probs = _softmax(sims * 20)
             best = int(np.argmax(probs))
             t0 = i / sr
-            if probs[best] >= self.threshold:
-                docs.append(Doc(
-                    doc_id=f"{video_id}/audio/{int(t0)}",
-                    video_id=video_id, t_start=t0, t_end=t0 + WINDOW_S,
-                    modality=Modality.AUDIO_EVENT,
-                    text=f"audio event: {names[best]} ({EVENT_PROMPTS[names[best]]})",
-                    source="clap", extra={"label": names[best], "prob": float(probs[best])},
-                ))
+            if names[best].startswith("_") or probs[best] < self.threshold:
+                continue
+            docs.append(Doc(
+                doc_id=f"{video_id}/audio/{int(t0)}",
+                video_id=video_id, t_start=t0, t_end=t0 + WINDOW_S,
+                modality=Modality.AUDIO_EVENT,
+                text=f"audio event: {names[best]} ({EVENT_PROMPTS[names[best]]})",
+                source="clap", extra={"label": names[best], "prob": float(probs[best])},
+            ))
         return docs
 
 
