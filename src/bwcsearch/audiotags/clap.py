@@ -38,7 +38,7 @@ class ClapTagger:
         with torch.no_grad():
             inputs = self.processor(text=list(EVENT_PROMPTS.values()), return_tensors="pt",
                                     padding=True)
-            self.text_emb = _norm(self.model.get_text_features(**inputs).numpy())
+            self.text_emb = _norm(_tensor(self.model.get_text_features(**inputs)).numpy())
 
     def tag(self, audio: Path, video_id: str) -> list[Doc]:
         import soundfile as sf
@@ -57,7 +57,7 @@ class ClapTagger:
             clip = wav[i : i + win]
             inputs = self.processor(audios=clip, sampling_rate=sr, return_tensors="pt")
             with self.torch.no_grad():
-                a = _norm(self.model.get_audio_features(**inputs).numpy())
+                a = _norm(_tensor(self.model.get_audio_features(**inputs)).numpy())
             sims = (a @ self.text_emb.T)[0]
             probs = _softmax(sims * 20)
             best = int(np.argmax(probs))
@@ -71,6 +71,11 @@ class ClapTagger:
                     source="clap", extra={"label": names[best], "prob": float(probs[best])},
                 ))
         return docs
+
+
+def _tensor(out):
+    """transformers 5.x returns a ModelOutput from get_*_features; 4.x a tensor."""
+    return out.pooler_output if hasattr(out, "pooler_output") else out
 
 
 def _norm(v: np.ndarray) -> np.ndarray:

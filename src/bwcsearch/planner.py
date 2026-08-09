@@ -37,8 +37,11 @@ Reply with JSON only:
 Rules:
 - 1-3 subqueries. Phrase each in the vocabulary of its index (speech: words people would say;
   visual: what a frame would show; any: how an observer would describe the event).
-- Never put negated content in a subquery; put it in negated_terms.
-- verifier_checks must be concrete and checkable from a short clip.
+- negated_terms: ONLY what the query EXPLICITLY negates ("not handcuffed", "without a weapon").
+  If the query contains no explicit negation, it must be []. Never infer exclusions — bodycam
+  footage always contains uniformed officers, vehicles, radios; their presence rules nothing out.
+- verifier_checks must be concrete, checkable from a short clip, and only restate what the
+  query asks for — do not add requirements the query doesn't contain.
 """
 
 
