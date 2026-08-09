@@ -30,9 +30,14 @@ class EnergyTagger:
             return []
         rms = np.sqrt(np.mean(wav[: n * win].reshape(n, win) ** 2, axis=1) + 1e-12)
         db = 20 * np.log10(rms)
-        baseline = np.median(db[db > -60])  # ignore near-silence when setting the floor
         docs = []
         for i, level in enumerate(db):
+            # Rolling local baseline (±2 min): a shout must stand out from its own
+            # surroundings — a global median fails when e.g. loud music runs throughout.
+            lo, hi = max(0, i - 40), min(n, i + 40)
+            neighborhood = db[lo:hi]
+            baseline = np.median(neighborhood[neighborhood > -60] if
+                                 (neighborhood > -60).any() else neighborhood)
             if level - baseline < self.spike_db:
                 continue
             t0 = i * WINDOW_S

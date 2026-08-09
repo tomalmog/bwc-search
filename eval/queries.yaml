@@ -1,0 +1,120 @@
+# Labeled evaluation set. Ground truth (video, start, end in seconds) labeled by
+# reading transcripts/captions and visually spot-checking frames. Strata:
+#   easy      — dominant-modality queries any reasonable system should get
+#   hard      — visual actions, cross-modal binding, negation, prosody
+#   no_answer — nothing in the corpus matches; a correct system returns nothing
+# Truth lists are generous: a prediction hitting ANY listed span counts.
+
+queries:
+  # ---------- easy ----------
+  - query: "officer reads someone their Miranda rights"
+    type: easy
+    truth:
+      - {video: video_1, start: 140, end: 175}    # roadside: "right to remain silent" 2:29
+      - {video: video_1, start: 1385, end: 1450}  # station: full constitutional rights 23:14
+
+  - query: "breathalyzer test result is announced"
+    type: easy
+    truth:
+      - {video: video_1, start: 930, end: 985}    # "This is 0.249" 15:42
+
+  - query: "officer introduces himself as Officer Smith"
+    type: easy
+    truth:
+      - {video: video_2, start: 0, end: 30}       # "i'm officer smith" 0:08
+      - {video: video_2, start: 605, end: 630}    # "Officer Smith with the Bentonville PD" 10:13
+
+  - query: "instructions for the one leg stand test"
+    type: easy
+    truth:
+      - {video: video_3, start: 1645, end: 1760}  # 27:32-29:20 instructions
+
+  - query: "someone says they have never been handcuffed before"
+    type: easy
+    truth:
+      - {video: video_1, start: 365, end: 385}    # 6:12
+
+  - query: "radio call about transporting a female"
+    type: easy
+    truth:
+      - {video: video_1, start: 1128, end: 1155}  # 18:53 "transporting one female, beginning mileage"
+
+  - query: "officer explains the receipt for a surrendered license"
+    type: easy
+    truth:
+      - {video: video_2, start: 2455, end: 2505}  # 41:01
+
+  # ---------- hard ----------
+  - query: "a person being handcuffed"
+    type: hard   # visual action; transcript-only famously returns "never been handcuffed BEFORE"
+    truth:
+      - {video: video_1, start: 945, end: 995}     # 15:51 hands behind back, cuffed
+      - {video: video_1, start: 1265, end: 1300}   # 21:11
+      - {video: video_2, start: 540, end: 590}     # 9:06
+      - {video: video_2, start: 2745, end: 2795}   # 45:52
+      - {video: video_3, start: 68, end: 110}      # 1:15 female officer cuffs grey-shirt man
+      - {video: video_3, start: 2340, end: 2485}   # 39:13-41:20 (incident repeats in footage)
+      - {video: video_4, start: 195, end: 235}     # 3:21
+
+  - query: "a vehicle being pulled over at night"
+    type: hard   # visual + temporal (lighting)
+    truth:
+      - {video: video_2, start: 0, end: 125}       # opening night traffic stop
+      - {video: video_2, start: 2870, end: 2950}   # second stop 47:55
+      - {video: video_1, start: 0, end: 150}       # night; officer stops woman's SUV in drive-thru
+
+  - query: "a person wearing red"
+    type: hard   # visual attribute
+    truth:
+      - {video: video_2, start: 840, end: 905}     # woman in red sweatshirt 14:04
+      - {video: video_2, start: 1495, end: 1735}   # red hoodie 25:00-28:40
+      - {video: video_2, start: 2695, end: 2800}   # 45:00-46:40
+      - {video: video_3, start: 370, end: 600}     # man in red hoodie 6:18-10:00
+
+  - query: "a license plate is visible — what does it say?"
+    type: hard   # visual OCR
+    truth:
+      - {video: video_3, start: 60, end: 95}       # plate 226069 at 1:06
+      - {video: video_3, start: 1490, end: 1790}   # 226069 repeatedly 24:55-29:40
+      - {video: video_3, start: 1850, end: 1885}   # XH0089 at 30:56
+
+  - query: "someone raises their voice in anger"
+    type: hard   # audio prosody — unanswerable from transcript text alone
+    truth:
+      - {video: video_4, start: 0, end: 180}       # nightclub confrontation, shouting
+      - {video: video_4, start: 415, end: 465}     # "why I'm f***ing under arrest" 7:10
+      - {video: video_2, start: 725, end: 755}     # "Don't you do it" 12:16
+
+  - query: "a woman in red clothing being handcuffed"
+    type: hard   # cross-modal conjunction + binding (video_3's red-hoodie MAN is the trap)
+    truth:
+      - {video: video_2, start: 2745, end: 2795}   # 45:52 cuffing, red hoodie
+      - {video: video_2, start: 540, end: 590}     # 9:06 same woman
+
+  - query: "field sobriety test on a person who is not in handcuffs"
+    type: hard   # explicit negation
+    truth:
+      - {video: video_1, start: 390, end: 930}     # cuffs removed 6:25 -> tests until arrest 15:45
+      - {video: video_2, start: 300, end: 540}     # tests before arrest
+      - {video: video_3, start: 1500, end: 1905}   # one-leg stand sequence
+
+  # ---------- no_answer ----------
+  - query: "gunshots being fired"
+    type: no_answer
+    truth: []
+
+  - query: "a K9 unit dog searching a vehicle"
+    type: no_answer
+    truth: []
+
+  - query: "an officer performing CPR"
+    type: no_answer
+    truth: []
+
+  - query: "a suspect fleeing on foot being chased"
+    type: no_answer
+    truth: []
+
+  - query: "snow falling at the scene"
+    type: no_answer
+    truth: []
