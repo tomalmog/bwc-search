@@ -1,0 +1,48 @@
+# The wiring diagram. Every `impl:` selects a registered implementation;
+# remaining keys are that implementation's constructor kwargs.
+# Swapping a component = changing one line here. See configs/ for ablations.
+
+data_dir: data
+
+transcriber:
+  impl: mlx_whisper
+  model: mlx-community/whisper-large-v3-turbo
+
+text_embedder:
+  impl: sentence_transformers
+  model: BAAI/bge-small-en-v1.5
+
+frame_embedder:
+  impl: siglip
+  model: google/siglip2-base-patch16-256
+
+frames:
+  fps: 0.5
+  height: 448
+
+captioner:
+  impl: vlm
+  model: google/gemini-3-flash-preview
+  chunk_seconds: 300
+
+audio_tagger:
+  impl: clap
+
+planner:
+  enabled: true
+  model: google/gemini-3-flash-preview
+
+retriever:
+  impl: hybrid
+  rrf_k: 60
+  members:
+    - impl: bm25
+    - impl: dense_text
+    - impl: frames
+
+reranker:
+  impl: vlm_verify
+  model: google/gemini-3-flash-preview
+  max_frames: 6
+  max_segments: 10
+  confidence_threshold: 0.5

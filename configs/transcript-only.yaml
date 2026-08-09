@@ -1,0 +1,35 @@
+# Ablation: transcript search only — BM25 + dense text, no visual index,
+# no planner, no verifier. The baseline every bodycam product ships.
+
+data_dir: data
+
+transcriber:
+  impl: mlx_whisper
+  model: mlx-community/whisper-large-v3-turbo
+
+text_embedder:
+  impl: sentence_transformers
+  model: BAAI/bge-small-en-v1.5
+
+frame_embedder:
+  impl: siglip
+  model: google/siglip2-base-patch16-256
+
+frames: {fps: 0.5, height: 448}
+captioner: {impl: vlm, model: google/gemini-3-flash-preview, chunk_seconds: 300}
+audio_tagger: {impl: clap}
+
+planner:
+  enabled: false
+
+retriever:
+  impl: hybrid
+  rrf_k: 60
+  members:
+    - impl: bm25
+      modalities: [transcript]
+    - impl: dense_text
+      modalities: [transcript]
+
+reranker:
+  impl: noop

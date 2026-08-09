@@ -1,0 +1,20 @@
+# local corpus + private notes — not part of the deliverable
+videos/
+notes/
+
+# secrets
+.env
+
+# derived artifacts (regenerable via `bwc ingest`)
+data/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# models cache
+.models/
