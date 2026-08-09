@@ -28,6 +28,7 @@ audio transcript of that span and its immediate surroundings:
 ---
 {transcript}
 ---
+{captions}
 
 Does this segment ACTUALLY match the query? Judge the query on its own terms:
 - A visual query needs visual evidence; a spoken/audio query is satisfied by the transcript
@@ -75,9 +76,22 @@ class VLMVerifyReranker:
         checks = ""
         if self.checks:
             checks = "Conditions that must ALL hold:\n" + "\n".join(f"- {c}" for c in self.checks) + "\n"
+        caption_docs = [d for d in seg.evidence if d.modality in ("caption", "audio_event")]
+        captions = ""
+        if caption_docs:
+            # Sampled frames can miss short-lived detail (a legible plate, a brief
+            # action) that the ingest-time captioner, which saw full-rate video, did
+            # catch. Hints only — the captioner can also hallucinate.
+            captions = (
+                "Machine-generated descriptions of this span from full-video analysis "
+                "(hints only — they may contain errors; prefer frames and transcript "
+                "when they conflict):\n"
+                + "\n".join(f"- [{d.timespan()}] {d.text[:300]}" for d in caption_docs[:6])
+                + "\n"
+            )
         prompt = VERIFY_PROMPT.format(
             query=query, checks=checks, span=seg.timespan(), video=seg.video_id,
-            transcript=transcript,
+            transcript=transcript, captions=captions,
         )
         content = [{"type": "text", "text": prompt}] + [image_part(f) for f in frames]
         raw = chat(self.model, [{"role": "user", "content": content}], max_tokens=300)
