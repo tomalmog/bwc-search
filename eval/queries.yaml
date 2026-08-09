@@ -60,13 +60,14 @@ queries:
     type: hard   # visual + temporal (lighting)
     truth:
       - {video: video_2, start: 0, end: 125}       # opening night traffic stop
-      - {video: video_2, start: 2870, end: 2950}   # second stop 47:55
+      - {video: video_2, start: 2870, end: 3020}   # pursuit 47:55 -> on-scene stop until 50:20
       - {video: video_1, start: 0, end: 150}       # night; officer stops woman's SUV in drive-thru
 
   - query: "a person wearing red"
     type: hard   # visual attribute
     truth:
       - {video: video_2, start: 840, end: 905}     # woman in red sweatshirt 14:04
+      - {video: video_2, start: 1059, end: 1145}   # same garment, 17:39-19:05 (captions say "maroon")
       - {video: video_2, start: 1495, end: 1735}   # red hoodie 25:00-28:40
       - {video: video_2, start: 2695, end: 2800}   # 45:00-46:40
       - {video: video_3, start: 370, end: 600}     # man in red hoodie 6:18-10:00

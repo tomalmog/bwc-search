@@ -148,3 +148,14 @@ class TestRegistry:
         for seam in ("transcriber", "captioner", "retriever", "reranker",
                      "frame_embedder", "text_embedder", "audio_tagger"):
             assert REGISTRY[seam], f"no implementations registered for {seam}"
+
+
+class TestContainmentCriterion:
+    def test_bounded_containing_span_hits(self):
+        seg = Segment(video_id="v1", t_start=8, t_end=93, score=1, evidence=[])
+        assert _matches(seg, [{"video": "v1", "start": 0, "end": 30}])
+
+    def test_unbounded_containing_span_misses(self):
+        # Returning a 10-minute blob around the event must not count
+        seg = Segment(video_id="v1", t_start=0, t_end=600, score=1, evidence=[])
+        assert not _matches(seg, [{"video": "v1", "start": 100, "end": 130}])

@@ -1,0 +1,309 @@
+=== FULL SYSTEM ===
+                               Per-query results                                
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃ query          ┃ type      ┃ expected       ┃ top result     ┃ hit@1 ┃ hit@5 ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ officer reads  │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ someone their  │           │ 2:20-2:55;     │ 2:26-2:49      │       │       │
+│ Miranda rights │           │ video_1        │                │       │       │
+│                │           │ 23:05-24:10    │                │       │       │
+│ breathalyzer   │ easy      │ video_1        │ video_1        │ ✗     │ ✗     │
+│ test result is │           │ 15:30-16:25    │ 14:45-15:37    │       │       │
+│ announced      │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ introduces     │           │ 0:00-0:30;     │ 0:08-1:33      │       │       │
+│ himself as     │           │ video_2        │                │       │       │
+│ Officer Smith  │           │ 10:05-10:30    │                │       │       │
+│ instructions   │ easy      │ video_3        │ video_3        │ ✓     │ ✓     │
+│ for the one    │           │ 27:25-29:20    │ 27:32-29:22    │       │       │
+│ leg stand test │           │                │                │       │       │
+│ someone says   │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ they have      │           │ 6:05-6:25      │ 6:12-6:13      │       │       │
+│ never been     │           │                │                │       │       │
+│ handcuffed bef │           │                │                │       │       │
+│ radio call     │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ about          │           │ 18:48-19:15    │ 18:53-19:10    │       │       │
+│ transporting a │           │                │                │       │       │
+│ female         │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_2        │ ✓     │ ✓     │
+│ explains the   │           │ 40:55-41:45    │ 40:48-41:04    │       │       │
+│ receipt for a  │           │                │                │       │       │
+│ surrendered l  │           │                │                │       │       │
+│ a person being │ hard      │ video_1        │ video_3        │ ✓     │ ✓     │
+│ handcuffed     │           │ 15:45-16:35;   │ 41:02-41:12    │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 21:05-21:40;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 45:45-46:35;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 1:08-1:50;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 39:00-41:25;   │                │       │       │
+│                │           │ video_4        │                │       │       │
+│                │           │ 3:15-3:55      │                │       │       │
+│ a vehicle      │ hard      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ being pulled   │           │ 0:00-2:05;     │ 49:44-50:08    │       │       │
+│ over at night  │           │ video_2        │                │       │       │
+│                │           │ 47:50-49:10;   │                │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 0:00-2:30      │                │       │       │
+│ a person       │ hard      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ wearing red    │           │ 14:00-15:05;   │ 18:06-18:10    │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 24:55-28:55;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 44:55-46:40;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 6:10-10:00     │                │       │       │
+│ a license      │ hard      │ video_3        │ video_3        │ ✓     │ ✓     │
+│ plate is       │           │ 1:00-1:35;     │ 28:51-28:56    │       │       │
+│ visible — what │           │ video_3        │                │       │       │
+│ does it say?   │           │ 24:50-29:50;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 30:50-31:25    │                │       │       │
+│ someone raises │ hard      │ video_4        │ video_4        │ ✓     │ ✓     │
+│ their voice in │           │ 0:00-3:00;     │ 1:49-3:20      │       │       │
+│ anger          │           │ video_4        │                │       │       │
+│                │           │ 6:55-7:45;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 12:05-12:35    │                │       │       │
+│ a woman in red │ hard      │ video_2        │ video_2        │ ✓     │ ✓     │
+│ clothing being │           │ 45:45-46:35;   │ 45:00-46:33    │       │       │
+│ handcuffed     │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50      │                │       │       │
+│ field sobriety │ hard      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ test on a      │           │ 6:30-15:30;    │ 7:28-11:05     │       │       │
+│ person who is  │           │ video_2        │                │       │       │
+│ not in ha      │           │ 5:00-9:00;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 25:00-31:45    │                │       │       │
+│ gunshots being │ no_answer │ (abstain)      │ (abstain)      │ ✓     │ ✓     │
+│ fired          │           │                │                │       │       │
+│ a K9 unit dog  │ no_answer │ (abstain)      │ (abstain)      │ ✓     │ ✓     │
+│ searching a    │           │                │                │       │       │
+│ vehicle        │           │                │                │       │       │
+│ an officer     │ no_answer │ (abstain)      │ (abstain)      │ ✓     │ ✓     │
+│ performing CPR │           │                │                │       │       │
+│ a suspect      │ no_answer │ (abstain)      │ (abstain)      │ ✓     │ ✓     │
+│ fleeing on     │           │                │                │       │       │
+│ foot being     │           │                │                │       │       │
+│ chased         │           │                │                │       │       │
+│ snow falling   │ no_answer │ (abstain)      │ (abstain)      │ ✓     │ ✓     │
+│ at the scene   │           │                │                │       │       │
+└────────────────┴───────────┴────────────────┴────────────────┴───────┴───────┘
+{
+    'P@1': 0.714,
+    'Hit@5': 0.929,
+    'MRR': 0.81,
+    'abstention_acc': 1.0,
+    'false_abstain_rate': 0.0
+}
+written: eval/results-20260809-190110.json
+=== NO VERIFY (plan+retrieval only) ===
+                               Per-query results                                
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃ query          ┃ type      ┃ expected       ┃ top result     ┃ hit@1 ┃ hit@5 ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ officer reads  │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ someone their  │           │ 2:20-2:55;     │ 2:29-2:33      │       │       │
+│ Miranda rights │           │ video_1        │                │       │       │
+│                │           │ 23:05-24:10    │                │       │       │
+│ breathalyzer   │ easy      │ video_1        │ video_1        │ ✗     │ ✗     │
+│ test result is │           │ 15:30-16:25    │ 14:45-15:37    │       │       │
+│ announced      │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ introduces     │           │ 0:00-0:30;     │ 0:08-1:33      │       │       │
+│ himself as     │           │ video_2        │                │       │       │
+│ Officer Smith  │           │ 10:05-10:30    │                │       │       │
+│ instructions   │ easy      │ video_3        │ video_3        │ ✓     │ ✓     │
+│ for the one    │           │ 27:25-29:20    │ 27:32-29:22    │       │       │
+│ leg stand test │           │                │                │       │       │
+│ someone says   │ easy      │ video_1        │ video_4        │ ✗     │ ✓     │
+│ they have      │           │ 6:05-6:25      │ 12:32-14:15    │       │       │
+│ never been     │           │                │                │       │       │
+│ handcuffed bef │           │                │                │       │       │
+│ radio call     │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ about          │           │ 18:48-19:15    │ 18:53-19:10    │       │       │
+│ transporting a │           │                │                │       │       │
+│ female         │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_2        │ ✓     │ ✓     │
+│ explains the   │           │ 40:55-41:45    │ 40:48-41:04    │       │       │
+│ receipt for a  │           │                │                │       │       │
+│ surrendered l  │           │                │                │       │       │
+│ a person being │ hard      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ handcuffed     │           │ 15:45-16:35;   │ 15:51-16:44    │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 21:05-21:40;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 45:45-46:35;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 1:08-1:50;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 39:00-41:25;   │                │       │       │
+│                │           │ video_4        │                │       │       │
+│                │           │ 3:15-3:55      │                │       │       │
+│ a vehicle      │ hard      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ being pulled   │           │ 0:00-2:05;     │ 49:36-50:16    │       │       │
+│ over at night  │           │ video_2        │                │       │       │
+│                │           │ 47:50-49:10;   │                │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 0:00-2:30      │                │       │       │
+│ a person       │ hard      │ video_2        │ video_3        │ ✗     │ ✓     │
+│ wearing red    │           │ 14:00-15:05;   │ 27:58-28:14    │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 24:55-28:55;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 44:55-46:40;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 6:10-10:00     │                │       │       │
+│ a license      │ hard      │ video_3        │ video_3        │ ✗     │ ✗     │
+│ plate is       │           │ 1:00-1:35;     │ 20:13-20:16    │       │       │
+│ visible — what │           │ video_3        │                │       │       │
+│ does it say?   │           │ 24:50-29:50;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 30:50-31:25    │                │       │       │
+│ someone raises │ hard      │ video_4        │ video_4        │ ✓     │ ✓     │
+│ their voice in │           │ 0:00-3:00;     │ 1:49-3:20      │       │       │
+│ anger          │           │ video_4        │                │       │       │
+│                │           │ 6:55-7:45;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 12:05-12:35    │                │       │       │
+│ a woman in red │ hard      │ video_2        │ video_2        │ ✓     │ ✓     │
+│ clothing being │           │ 45:45-46:35;   │ 45:00-46:33    │       │       │
+│ handcuffed     │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50      │                │       │       │
+│ field sobriety │ hard      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ test on a      │           │ 6:30-15:30;    │ 7:28-11:05     │       │       │
+│ person who is  │           │ video_2        │                │       │       │
+│ not in ha      │           │ 5:00-9:00;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 25:00-31:45    │                │       │       │
+│ gunshots being │ no_answer │ (abstain)      │ video_2        │ ✗     │ ✗     │
+│ fired          │           │                │ 14:16-14:18    │       │       │
+│ a K9 unit dog  │ no_answer │ (abstain)      │ video_3        │ ✗     │ ✗     │
+│ searching a    │           │                │ 40:44-40:56    │       │       │
+│ vehicle        │           │                │                │       │       │
+│ an officer     │ no_answer │ (abstain)      │ video_4        │ ✗     │ ✗     │
+│ performing CPR │           │                │ 5:48-7:15      │       │       │
+│ a suspect      │ no_answer │ (abstain)      │ video_3        │ ✗     │ ✗     │
+│ fleeing on     │           │                │ 34:46-34:58    │       │       │
+│ foot being     │           │                │                │       │       │
+│ chased         │           │                │                │       │       │
+│ snow falling   │ no_answer │ (abstain)      │ video_1        │ ✗     │ ✗     │
+│ at the scene   │           │                │ 5:28-5:38      │       │       │
+└────────────────┴───────────┴────────────────┴────────────────┴───────┴───────┘
+{
+    'P@1': 0.571,
+    'Hit@5': 0.857,
+    'MRR': 0.673,
+    'abstention_acc': 0.0,
+    'false_abstain_rate': 0.0
+}
+written: eval/results-20260809-190203.json
+=== TRANSCRIPT-ONLY BASELINE ===
+                               Per-query results                                
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃ query          ┃ type      ┃ expected       ┃ top result     ┃ hit@1 ┃ hit@5 ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ officer reads  │ easy      │ video_1        │ video_1        │ ✓     │ ✓     │
+│ someone their  │           │ 2:20-2:55;     │ 23:14-24:22    │       │       │
+│ Miranda rights │           │ video_1        │                │       │       │
+│                │           │ 23:05-24:10    │                │       │       │
+│ breathalyzer   │ easy      │ video_1        │ video_2        │ ✗     │ ✗     │
+│ test result is │           │ 15:30-16:25    │ 25:37-26:14    │       │       │
+│ announced      │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_3        │ ✗     │ ✓     │
+│ introduces     │           │ 0:00-0:30;     │ 34:09-34:17    │       │       │
+│ himself as     │           │ video_2        │                │       │       │
+│ Officer Smith  │           │ 10:05-10:30    │                │       │       │
+│ instructions   │ easy      │ video_3        │ video_3        │ ✓     │ ✓     │
+│ for the one    │           │ 27:25-29:20    │ 28:25-28:56    │       │       │
+│ leg stand test │           │                │                │       │       │
+│ someone says   │ easy      │ video_1        │ video_2        │ ✗     │ ✓     │
+│ they have      │           │ 6:05-6:25      │ 35:07-35:11    │       │       │
+│ never been     │           │                │                │       │       │
+│ handcuffed bef │           │                │                │       │       │
+│ radio call     │ easy      │ video_1        │ video_3        │ ✗     │ ✓     │
+│ about          │           │ 18:48-19:15    │ 32:17-32:25    │       │       │
+│ transporting a │           │                │                │       │       │
+│ female         │           │                │                │       │       │
+│ officer        │ easy      │ video_2        │ video_2        │ ✗     │ ✗     │
+│ explains the   │           │ 40:55-41:45    │ 40:39-41:04    │       │       │
+│ receipt for a  │           │                │                │       │       │
+│ surrendered l  │           │                │                │       │       │
+│ a person being │ hard      │ video_1        │ video_2        │ ✗     │ ✗     │
+│ handcuffed     │           │ 15:45-16:35;   │ 23:23-23:45    │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 21:05-21:40;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 45:45-46:35;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 1:08-1:50;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 39:00-41:25;   │                │       │       │
+│                │           │ video_4        │                │       │       │
+│                │           │ 3:15-3:55      │                │       │       │
+│ a vehicle      │ hard      │ video_2        │ video_1        │ ✓     │ ✓     │
+│ being pulled   │           │ 0:00-2:05;     │ 1:23-1:46      │       │       │
+│ over at night  │           │ video_2        │                │       │       │
+│                │           │ 47:50-49:10;   │                │       │       │
+│                │           │ video_1        │                │       │       │
+│                │           │ 0:00-2:30      │                │       │       │
+│ a person       │ hard      │ video_2        │ video_2        │ ✗     │ ✓     │
+│ wearing red    │           │ 14:00-15:05;   │ 23:11-23:45    │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 24:55-28:55;   │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 44:55-46:40;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 6:10-10:00     │                │       │       │
+│ a license      │ hard      │ video_3        │ video_3        │ ✗     │ ✗     │
+│ plate is       │           │ 1:00-1:35;     │ 6:24-6:32      │       │       │
+│ visible — what │           │ video_3        │                │       │       │
+│ does it say?   │           │ 24:50-29:50;   │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 30:50-31:25    │                │       │       │
+│ someone raises │ hard      │ video_4        │ video_2        │ ✗     │ ✗     │
+│ their voice in │           │ 0:00-3:00;     │ 39:27-39:34    │       │       │
+│ anger          │           │ video_4        │                │       │       │
+│                │           │ 6:55-7:45;     │                │       │       │
+│                │           │ video_2        │                │       │       │
+│                │           │ 12:05-12:35    │                │       │       │
+│ a woman in red │ hard      │ video_2        │ video_4        │ ✗     │ ✗     │
+│ clothing being │           │ 45:45-46:35;   │ 10:55-11:18    │       │       │
+│ handcuffed     │           │ video_2        │                │       │       │
+│                │           │ 9:00-9:50      │                │       │       │
+│ field sobriety │ hard      │ video_1        │ video_2        │ ✗     │ ✗     │
+│ test on a      │           │ 6:30-15:30;    │ 23:06-23:45    │       │       │
+│ person who is  │           │ video_2        │                │       │       │
+│ not in ha      │           │ 5:00-9:00;     │                │       │       │
+│                │           │ video_3        │                │       │       │
+│                │           │ 25:00-31:45    │                │       │       │
+│ gunshots being │ no_answer │ (abstain)      │ video_4        │ ✗     │ ✗     │
+│ fired          │           │                │ 10:55-11:18    │       │       │
+│ a K9 unit dog  │ no_answer │ (abstain)      │ video_2        │ ✗     │ ✗     │
+│ searching a    │           │                │ 17:47-17:49    │       │       │
+│ vehicle        │           │                │                │       │       │
+│ an officer     │ no_answer │ (abstain)      │ video_3        │ ✗     │ ✗     │
+│ performing CPR │           │                │ 34:09-34:17    │       │       │
+│ a suspect      │ no_answer │ (abstain)      │ video_3        │ ✗     │ ✗     │
+│ fleeing on     │           │                │ 24:18-24:33    │       │       │
+│ foot being     │           │                │                │       │       │
+│ chased         │           │                │                │       │       │
+│ snow falling   │ no_answer │ (abstain)      │ video_1        │ ✗     │ ✗     │
+│ at the scene   │           │                │ 1:38-1:39      │       │       │
+└────────────────┴───────────┴────────────────┴────────────────┴───────┴───────┘
+{
+    'P@1': 0.214,
+    'Hit@5': 0.5,
+    'MRR': 0.306,
+    'abstention_acc': 0.0,
+    'false_abstain_rate': 0.0
+}
+written: eval/results-20260809-190215.json

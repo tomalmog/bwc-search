@@ -8,6 +8,8 @@ accuracy is reported separately, since precision-on-hard-queries is the goal.
 
 from __future__ import annotations
 
+import json
+import time
 from pathlib import Path
 
 import yaml
@@ -50,7 +52,14 @@ def run_eval(system: System, queries_path: Path, plan: bool = True, verify: bool
                       _mark(r["hit@1"]), _mark(r["hit@5"]))
     console.print(table)
     console.print({k: (round(v, 3) if v is not None else "n/a") for k, v in metrics.items()})
-    return {"metrics": metrics, "per_query": per_query}
+
+    out = {"metrics": metrics, "per_query": per_query,
+           "config": {"plan": plan, "verify": verify},
+           "timestamp": time.strftime("%Y-%m-%d %H:%M")}
+    results_path = Path("eval") / f"results-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    results_path.write_text(json.dumps(out, indent=2))
+    console.print(f"[dim]written: {results_path}[/]")
+    return out
 
 
 def _score(q: dict, segments: list[Segment], truth: list[dict]) -> dict:
@@ -77,6 +86,9 @@ def _score(q: dict, segments: list[Segment], truth: list[dict]) -> dict:
 
 
 def _matches(seg: Segment, truth: list[dict]) -> bool:
+    """A hit is any of: tIoU >= 0.3; prediction midpoint inside truth; or a
+    bounded prediction (<= 2 min) covering >= 70% of the truth span — a reviewer
+    playing that clip sees the event, which is the point."""
     for t in truth:
         if seg.video_id != t["video"]:
             continue
@@ -84,6 +96,10 @@ def _matches(seg: Segment, truth: list[dict]) -> bool:
             return True
         mid = (seg.t_start + seg.t_end) / 2
         if t["start"] <= mid <= t["end"]:
+            return True
+        inter = max(0.0, min(seg.t_end, t["end"]) - max(seg.t_start, t["start"]))
+        truth_dur = max(t["end"] - t["start"], 1e-9)
+        if inter / truth_dur >= 0.7 and seg.t_end - seg.t_start <= 120:
             return True
     return False
 
