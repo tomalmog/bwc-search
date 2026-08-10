@@ -278,3 +278,663 @@ queries:
 - query: snow falling at the scene
   type: no_answer
   truth: []
+- query: someone says they can't breathe
+  type: easy
+  truth:
+  - video: video_4
+    start: 1426
+    end: 1451
+  - video: video_4
+    start: 1481
+    end: 1550
+  - video: video_4
+    start: 1593
+    end: 1618
+  - video: video_2
+    start: 1758
+    end: 1811
+  - video: video_2
+    start: 1853
+    end: 1883
+  - video: video_11
+    start: 268
+    end: 317
+  - video: video_8
+    start: 1655
+    end: 1681
+  - video: video_14
+    start: 402
+    end: 433
+- query: driver says he bought the car from his mom
+  type: easy
+  truth:
+  - video: video_16
+    start: 418
+    end: 444
+- query: officer asks if someone is an organ donor
+  type: easy
+  truth:
+  - video: video_5
+    start: 7552
+    end: 7616
+- query: someone asks to speak with the police chief
+  type: easy
+  truth:
+  - video: video_4
+    start: 553
+    end: 579
+  - video: video_5
+    start: 6480
+    end: 6612
+- query: someone mentions working as a teacher
+  type: easy
+  truth:
+  - video: video_3
+    start: 1991
+    end: 2091
+  - video: video_5
+    start: 1605
+    end: 1697
+  - video: video_5
+    start: 1761
+    end: 1790
+  - video: video_5
+    start: 2040
+    end: 2065
+  - video: video_5
+    start: 2470
+    end: 2532
+  - video: video_5
+    start: 2583
+    end: 2609
+  - video: video_5
+    start: 2890
+    end: 2940
+  - video: video_5
+    start: 3029
+    end: 3127
+  - video: video_5
+    start: 3260
+    end: 3288
+  - video: video_5
+    start: 3508
+    end: 3660
+  - video: video_5
+    start: 4466
+    end: 4494
+  - video: video_5
+    start: 5870
+    end: 5966
+  - video: video_5
+    start: 7788
+    end: 7828
+- query: officer mentions a theft at a tire shop
+  type: easy
+  truth:
+  - video: video_16
+    start: 440
+    end: 468
+- query: radio discussion about a burglary investigation
+  type: easy
+  truth:
+  - video: video_9
+    start: 0
+    end: 84
+  - video: video_9
+    start: 888
+    end: 980
+- query: officer says the driver had been drinking wine
+  type: easy
+  truth:
+  - video: video_5
+    start: 2988
+    end: 3054
+  - video: video_5
+    start: 3288
+    end: 3360
+  - video: video_5
+    start: 3446
+    end: 3472
+  - video: video_5
+    start: 4523
+    end: 4551
+- query: mention of livestock or horses in a trailer
+  type: easy
+  truth:
+  - video: video_12
+    start: 15
+    end: 67
+  - video: video_11
+    start: 3
+    end: 57
+  - video: video_11
+    start: 82
+    end: 132
+  - video: video_11
+    start: 601
+    end: 674
+- query: someone jokes about the K-9 officer
+  type: easy
+  truth:
+  - video: video_2
+    start: 1297
+    end: 1365
+- query: someone complains the handcuffs are heavy or uncomfortable
+  type: easy
+  truth:
+  - video: video_4
+    start: 741
+    end: 768
+- query: a person in custody asks for a lawyer
+  type: hard
+  truth:
+  - video: video_1
+    start: 1518
+    end: 1558
+  - video: video_1
+    start: 1601
+    end: 1626
+  - video: video_5
+    start: 4616
+    end: 4667
+  - video: video_5
+    start: 5735
+    end: 5809
+- query: officer reads a statement of rights about chemical tests
+  type: hard
+  truth:
+  - video: video_1
+    start: 1551
+    end: 1614
+  - video: video_2
+    start: 1341
+    end: 1448
+  - video: video_3
+    start: 2740
+    end: 2780
+  - video: video_5
+    start: 4692
+    end: 4718
+  - video: video_5
+    start: 4763
+    end: 5112
+  - video: video_5
+    start: 5322
+    end: 5354
+  - video: video_5
+    start: 5468
+    end: 5657
+  - video: video_5
+    start: 5770
+    end: 5798
+  - video: video_5
+    start: 6078
+    end: 6185
+- query: someone counting out loud during a balance test
+  type: hard
+  truth:
+  - video: video_1
+    start: 702
+    end: 805
+  - video: video_2
+    start: 364
+    end: 435
+  - video: video_2
+    start: 459
+    end: 545
+  - video: video_3
+    start: 1730
+    end: 1812
+  - video: video_5
+    start: 1654
+    end: 1683
+- query: an officer riding a bicycle
+  type: hard
+  truth:
+  - video: video_4
+    start: 288
+    end: 658
+  - video: video_10
+    start: 0
+    end: 470
+- query: a man wearing a Mickey Mouse hoodie
+  type: hard
+  truth:
+  - video: video_14
+    start: 288
+    end: 477
+- query: an overturned vehicle
+  type: hard
+  truth:
+  - video: video_5
+    start: 0
+    end: 64
+  - video: video_5
+    start: 89
+    end: 138
+  - video: video_5
+    start: 306
+    end: 342
+  - video: video_5
+    start: 372
+    end: 413
+  - video: video_5
+    start: 477
+    end: 597
+- query: people wearing costumes
+  type: hard
+  truth:
+  - video: video_13
+    start: 0
+    end: 43
+- query: an officer in a high-visibility vest
+  type: hard
+  truth:
+  - video: video_5
+    start: 89
+    end: 138
+  - video: video_5
+    start: 174
+    end: 230
+  - video: video_5
+    start: 258
+    end: 312
+  - video: video_5
+    start: 372
+    end: 413
+  - video: video_5
+    start: 930
+    end: 976
+  - video: video_5
+    start: 2088
+    end: 2367
+  - video: video_5
+    start: 2458
+    end: 2494
+  - video: video_5
+    start: 2640
+    end: 2848
+- query: a fire engine at the scene
+  type: hard
+  truth:
+  - video: video_12
+    start: 49
+    end: 152
+  - video: video_12
+    start: 194
+    end: 714
+  - video: video_12
+    start: 766
+    end: 864
+  - video: video_11
+    start: 82
+    end: 172
+  - video: video_11
+    start: 228
+    end: 902
+  - video: video_11
+    start: 1004
+    end: 1057
+  - video: video_6
+    start: 719
+    end: 912
+  - video: video_6
+    start: 1031
+    end: 1116
+  - video: video_6
+    start: 1788
+    end: 1860
+  - video: video_14
+    start: 1334
+    end: 1386
+- query: a man in a striped shirt
+  type: hard
+  truth:
+  - video: video_13
+    start: 20
+    end: 177
+  - video: video_13
+    start: 209
+    end: 378
+  - video: video_13
+    start: 561
+    end: 611
+  - video: video_6
+    start: 288
+    end: 420
+  - video: video_6
+    start: 1959
+    end: 2047
+- query: a vehicle with visible collision damage
+  type: hard
+  truth:
+  - video: video_3
+    start: 0
+    end: 29
+  - video: video_3
+    start: 888
+    end: 964
+  - video: video_3
+    start: 2123
+    end: 2172
+  - video: video_16
+    start: 288
+    end: 343
+  - video: video_5
+    start: 174
+    end: 260
+- query: an officer taking photographs at a scene
+  type: hard
+  truth:
+  - video: video_5
+    start: 477
+    end: 526
+- query: officers wearing gloves handling evidence
+  type: hard
+  truth:
+  - video: video_8
+    start: 1334
+    end: 1386
+- query: a person being placed into the back of a patrol car
+  type: hard
+  truth:
+  - video: video_4
+    start: 1296
+    end: 1354
+  - video: video_3
+    start: 80
+    end: 112
+  - video: video_13
+    start: 209
+    end: 311
+  - video: video_8
+    start: 578
+    end: 612
+  - video: video_5
+    start: 1788
+    end: 1830
+- query: a person in a jail cell
+  type: hard
+  truth:
+  - video: video_4
+    start: 1357
+    end: 1680
+  - video: video_1
+    start: 1920
+    end: 1987
+- query: a breath testing machine
+  type: hard
+  truth:
+  - video: video_1
+    start: 809
+    end: 912
+  - video: video_2
+    start: 1062
+    end: 1142
+  - video: video_2
+    start: 1203
+    end: 1448
+  - video: video_2
+    start: 1488
+    end: 1713
+  - video: video_2
+    start: 1788
+    end: 2267
+  - video: video_3
+    start: 2756
+    end: 2799
+  - video: video_5
+    start: 5468
+    end: 5591
+  - video: video_5
+    start: 5942
+    end: 6102
+  - video: video_5
+    start: 6270
+    end: 6864
+- query: a white horse
+  type: hard
+  truth:
+  - video: video_4
+    start: 0
+    end: 43
+  - video: video_4
+    start: 588
+    end: 658
+  - video: video_4
+    start: 888
+    end: 927
+  - video: video_11
+    start: 0
+    end: 132
+- query: someone sitting on the floor of a police station
+  type: hard
+  truth:
+  - video: video_5
+    start: 5688
+    end: 5759
+  - video: video_5
+    start: 5988
+    end: 6030
+  - video: video_5
+    start: 7188
+    end: 7285
+  - video: video_5
+    start: 7531
+    end: 7576
+- query: officers knocking on an apartment door
+  type: hard
+  truth:
+  - video: video_10
+    start: 588
+    end: 656
+  - video: video_8
+    start: 226
+    end: 310
+- query: a woman in a purple shirt performing a sobriety test
+  type: hard
+  truth:
+  - video: video_5
+    start: 1001
+    end: 1410
+  - video: video_5
+    start: 1463
+    end: 1734
+  - video: video_5
+    start: 4884
+    end: 5005
+  - video: video_5
+    start: 5153
+    end: 5305
+  - video: video_5
+    start: 5388
+    end: 5491
+  - video: video_5
+    start: 5688
+    end: 5759
+  - video: video_5
+    start: 6288
+    end: 6504
+  - video: video_5
+    start: 6588
+    end: 6637
+  - video: video_5
+    start: 6663
+    end: 6707
+  - video: video_5
+    start: 6840
+    end: 6997
+- query: an ambulance at the scene
+  type: hard
+  truth:
+  - video: video_12
+    start: 194
+    end: 612
+  - video: video_12
+    start: 638
+    end: 864
+  - video: video_11
+    start: 173
+    end: 224
+  - video: video_11
+    start: 601
+    end: 832
+  - video: video_11
+    start: 879
+    end: 1028
+  - video: video_11
+    start: 1074
+    end: 1111
+  - video: video_6
+    start: 271
+    end: 312
+  - video: video_6
+    start: 752
+    end: 808
+  - video: video_6
+    start: 1031
+    end: 1116
+  - video: video_5
+    start: 0
+    end: 138
+  - video: video_5
+    start: 174
+    end: 396
+  - video: video_5
+    start: 477
+    end: 526
+  - video: video_14
+    start: 1362
+    end: 1478
+- query: an interview about a fight at a youth football game
+  type: hard
+  truth:
+  - video: video_6
+    start: 38
+    end: 95
+  - video: video_6
+    start: 307
+    end: 420
+  - video: video_6
+    start: 888
+    end: 992
+  - video: video_6
+    start: 1188
+    end: 1434
+  - video: video_6
+    start: 1488
+    end: 1709
+  - video: video_6
+    start: 1855
+    end: 1983
+  - video: video_6
+    start: 2088
+    end: 2235
+- query: a suspect being escorted into a hospital
+  type: hard
+  truth:
+  - video: video_14
+    start: 1399
+    end: 1478
+- query: a female officer searching a female suspect
+  type: hard
+  truth:
+  - video: video_16
+    start: 251
+    end: 282
+  - video: video_5
+    start: 4113
+    end: 4242
+- query: a man being detained who claims to be law enforcement
+  type: hard
+  truth:
+  - video: video_4
+    start: 20
+    end: 72
+  - video: video_4
+    start: 189
+    end: 258
+  - video: video_4
+    start: 288
+    end: 360
+  - video: video_4
+    start: 904
+    end: 997
+  - video: video_3
+    start: 19
+    end: 68
+  - video: video_5
+    start: 6228
+    end: 6294
+  - video: video_5
+    start: 6480
+    end: 6612
+- query: discussion about towing a vehicle
+  type: hard
+  truth:
+  - video: video_2
+    start: 588
+    end: 693
+  - video: video_2
+    start: 2541
+    end: 2566
+  - video: video_3
+    start: 1132
+    end: 1157
+  - video: video_3
+    start: 1220
+    end: 1347
+  - video: video_3
+    start: 2112
+    end: 2138
+  - video: video_12
+    start: 426
+    end: 526
+  - video: video_16
+    start: 347
+    end: 416
+  - video: video_16
+    start: 461
+    end: 487
+  - video: video_16
+    start: 576
+    end: 601
+  - video: video_11
+    start: 601
+    end: 674
+  - video: video_8
+    start: 1705
+    end: 1812
+  - video: video_5
+    start: 502
+    end: 1025
+  - video: video_5
+    start: 1171
+    end: 1812
+  - video: video_5
+    start: 1933
+    end: 2112
+  - video: video_5
+    start: 2316
+    end: 2412
+- query: an animal being rescued or released from danger
+  type: hard
+  truth:
+  - video: video_12
+    start: 44
+    end: 69
+- query: a police helicopter overhead
+  type: no_answer
+  truth: []
+- query: someone riding a skateboard
+  type: no_answer
+  truth: []
+- query: an officer administering Narcan to an overdose victim
+  type: no_answer
+  truth: []
+- query: a train or railroad crossing
+  type: no_answer
+  truth: []
+- query: a school bus visible in the footage
+  type: no_answer
+  truth: []
