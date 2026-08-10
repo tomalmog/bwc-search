@@ -102,11 +102,21 @@ def _to_segments(system: System, hits: list[Hit], time_filter) -> list[Segment]:
     return segments
 
 
+MIN_SEGMENT_S = 20.0
+
+
 def _make_segment(video_id: str, cluster: list[tuple["Hit", "Doc"]]) -> Segment:
+    t0 = min(d.t_start for _, d in cluster)
+    t1 = max(d.t_end for _, d in cluster)
+    # A 1-2s sliver (single frame/transcript hit) is a weak answer and starves the
+    # verifier of context — pad to a minimum reviewable width.
+    if t1 - t0 < MIN_SEGMENT_S:
+        pad = (MIN_SEGMENT_S - (t1 - t0)) / 2
+        t0, t1 = max(0.0, t0 - pad), t1 + pad
     return Segment(
         video_id=video_id,
-        t_start=min(d.t_start for _, d in cluster),
-        t_end=max(d.t_end for _, d in cluster),
+        t_start=t0,
+        t_end=t1,
         score=sum(h.score for h, _ in cluster),
         evidence=[d for _, d in sorted(cluster, key=lambda p: p[0].rank)][:8],
     )

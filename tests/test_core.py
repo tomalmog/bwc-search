@@ -66,7 +66,10 @@ class TestSegmentMerge:
         segs = _to_segments(FakeSystem(), hits, None)
         assert len(segs) == 2
         spans = sorted((s.t_start, s.t_end) for s in segs)
-        assert spans == [(10, 25), (100, 105)]
+        # Clusters are padded to the 20s minimum reviewable width
+        assert spans == [(7.5, 27.5), (92.5, 112.5)]
+        for t0, t1 in spans:
+            assert t1 - t0 >= 20
 
     def test_videos_never_merge_together(self):
         from bwcsearch.search import _to_segments

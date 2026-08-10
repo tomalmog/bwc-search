@@ -1,135 +1,265 @@
-# Labeled evaluation set. Ground truth (video, start, end in seconds) labeled by
-# reading transcripts/captions and visually spot-checking frames. Strata:
-#   easy      — dominant-modality queries any reasonable system should get
-#   hard      — visual actions, cross-modal binding, negation, prosody
-#   no_answer — nothing in the corpus matches; a correct system returns nothing
-# Truth lists are generous: a prediction hitting ANY listed span counts.
-
 queries:
-  # ---------- easy ----------
-  - query: "officer reads someone their Miranda rights"
-    type: easy
-    truth:
-      - {video: video_1, start: 140, end: 175}    # roadside: "right to remain silent" 2:29
-      - {video: video_1, start: 1385, end: 1450}  # station: full constitutional rights 23:14
-
-  - query: "breathalyzer test result is announced"
-    type: easy
-    truth:
-      - {video: video_1, start: 930, end: 985}    # "This is 0.249" 15:42
-
-  - query: "officer introduces himself as Officer Smith"
-    type: easy
-    truth:
-      - {video: video_2, start: 0, end: 30}       # "i'm officer smith" 0:08
-      - {video: video_2, start: 605, end: 630}    # "Officer Smith with the Bentonville PD" 10:13
-
-  - query: "instructions for the one leg stand test"
-    type: easy
-    truth:
-      - {video: video_3, start: 1645, end: 1760}  # 27:32-29:20 instructions
-
-  - query: "someone says they have never been handcuffed before"
-    type: easy
-    truth:
-      - {video: video_1, start: 365, end: 385}    # 6:12
-
-  - query: "radio call about transporting a female"
-    type: easy
-    truth:
-      - {video: video_1, start: 1128, end: 1155}  # 18:53 "transporting one female, beginning mileage"
-
-  - query: "officer explains the receipt for a surrendered license"
-    type: easy
-    truth:
-      - {video: video_2, start: 2455, end: 2505}  # 41:01
-
-  # ---------- hard ----------
-  - query: "a person being handcuffed"
-    type: hard   # visual action; transcript-only famously returns "never been handcuffed BEFORE"
-    truth:
-      - {video: video_1, start: 945, end: 995}     # 15:51 hands behind back, cuffed
-      - {video: video_1, start: 1265, end: 1300}   # 21:11
-      - {video: video_2, start: 540, end: 590}     # 9:06
-      - {video: video_2, start: 2745, end: 2795}   # 45:52
-      - {video: video_3, start: 68, end: 110}      # 1:15 female officer cuffs grey-shirt man
-      - {video: video_3, start: 2340, end: 2485}   # 39:13-41:20 (incident repeats in footage)
-      - {video: video_4, start: 195, end: 235}     # 3:21
-
-  - query: "a vehicle being pulled over at night"
-    type: hard   # visual + temporal (lighting)
-    truth:
-      - {video: video_2, start: 0, end: 125}       # opening night traffic stop
-      - {video: video_2, start: 2870, end: 3020}   # pursuit 47:55 -> on-scene stop until 50:20
-      - {video: video_1, start: 0, end: 150}       # night; officer stops woman's SUV in drive-thru
-
-  - query: "a person wearing red"
-    type: hard   # visual attribute
-    truth:
-      - {video: video_2, start: 840, end: 905}     # woman in red sweatshirt 14:04
-      - {video: video_2, start: 1059, end: 1145}   # same garment, 17:39-19:05 (captions say "maroon")
-      - {video: video_2, start: 1495, end: 1735}   # red hoodie 25:00-28:40
-      - {video: video_2, start: 2695, end: 2800}   # 45:00-46:40
-      - {video: video_3, start: 370, end: 600}     # man in red hoodie 6:18-10:00
-
-  - query: "a license plate is visible — what does it say?"
-    type: hard   # visual OCR
-    truth:
-      - {video: video_3, start: 60, end: 95}       # plate 226069 at 1:06
-      - {video: video_3, start: 1490, end: 1790}   # 226069 repeatedly 24:55-29:40
-      - {video: video_3, start: 1850, end: 1885}   # XH0089 at 30:56
-
-  - query: "someone raises their voice in anger"
-    type: hard   # audio prosody — unanswerable from transcript text alone
-    truth:
-      - {video: video_4, start: 0, end: 180}       # nightclub confrontation, shouting
-      - {video: video_4, start: 415, end: 465}     # "why I'm f***ing under arrest" 7:10
-      - {video: video_2, start: 725, end: 755}     # "Don't you do it" 12:16
-
-  - query: "a woman in red clothing being handcuffed"
-    type: hard   # cross-modal conjunction + binding (video_3's red-hoodie MAN is the trap)
-    truth:
-      - {video: video_2, start: 2745, end: 2795}   # 45:52 cuffing, red hoodie
-      - {video: video_2, start: 540, end: 590}     # 9:06 same woman
-
-  - query: "field sobriety test on a person who is not in handcuffs"
-    type: hard   # explicit negation
-    truth:
-      - {video: video_1, start: 390, end: 930}     # cuffs removed 6:25 -> tests until arrest 15:45
-      - {video: video_2, start: 300, end: 540}     # tests before arrest
-      - {video: video_3, start: 1500, end: 1905}   # one-leg stand sequence
-
-  - query: "a suspect fleeing on foot being chased"
-    type: hard   # was no_answer on the 4-video corpus; new videos contain real pursuits.
-                 # video_11's officer RUNNING toward a fire is the look-alike trap.
-    truth:
-      - {video: video_13, start: 45, end: 85}      # man in striped shirt flees 0:51
-      - {video: video_8, start: 25, end: 65}       # gold-sedan driver bolts 0:31
-
-  - query: "a vehicle on fire"
-    type: hard   # visual; new corpus
-    truth:
-      - {video: video_11, start: 0, end: 120}      # burning pickup truck
-      - {video: video_12, start: 0, end: 90}       # truck + trailer engulfed
-
-  - query: "a traffic stop in daylight"
-    type: hard   # visual + lighting; only possible with the new corpus (first 4 videos all night)
-    truth:
-      - {video: video_16, start: 0, end: 150}      # blue Chevrolet stop, day
-
-  # ---------- no_answer ----------
-  - query: "gunshots being fired"
-    type: no_answer
-    truth: []
-
-  - query: "a K9 unit dog searching a vehicle"
-    type: no_answer   # video_2 21:49 contains a JOKE about a K-9 officer — transcript distractor
-    truth: []
-
-  - query: "an officer performing CPR"
-    type: no_answer   # videos 11/12 have first aid for burn victims — but no CPR. Distractor-rich.
-    truth: []
-
-  - query: "snow falling at the scene"
-    type: no_answer
-    truth: []
+- query: officer reads someone their Miranda rights
+  type: easy
+  truth:
+  - video: video_1
+    start: 140
+    end: 175
+  - video: video_1
+    start: 1385
+    end: 1450
+  - video: video_13
+    start: 570
+    end: 605
+  - video: video_6
+    start: 1443
+    end: 1500
+- query: breathalyzer test result is announced
+  type: easy
+  truth:
+  - video: video_1
+    start: 930
+    end: 985
+- query: officer introduces himself as Officer Smith
+  type: easy
+  truth:
+  - video: video_2
+    start: 0
+    end: 30
+  - video: video_2
+    start: 605
+    end: 630
+- query: instructions for the one leg stand test
+  type: easy
+  truth:
+  - video: video_3
+    start: 1645
+    end: 1760
+  - video: video_5
+    start: 1617
+    end: 1725
+- query: someone says they have never been handcuffed before
+  type: easy
+  truth:
+  - video: video_1
+    start: 365
+    end: 385
+- query: radio call about transporting a female
+  type: easy
+  truth:
+  - video: video_1
+    start: 1128
+    end: 1155
+- query: officer explains the receipt for a surrendered license
+  type: easy
+  truth:
+  - video: video_2
+    start: 2455
+    end: 2505
+  - video: video_5
+    start: 7600
+    end: 7785
+- query: a person being handcuffed
+  type: hard
+  truth:
+  - video: video_1
+    start: 945
+    end: 995
+  - video: video_1
+    start: 1265
+    end: 1300
+  - video: video_2
+    start: 540
+    end: 590
+  - video: video_2
+    start: 2745
+    end: 2795
+  - video: video_3
+    start: 68
+    end: 110
+  - video: video_3
+    start: 2340
+    end: 2485
+  - video: video_4
+    start: 195
+    end: 235
+  - video: video_16
+    start: 190
+    end: 265
+  - video: video_13
+    start: 60
+    end: 130
+  - video: video_8
+    start: 375
+    end: 420
+  - video: video_5
+    start: 1743
+    end: 1820
+- query: a vehicle being pulled over at night
+  type: hard
+  truth:
+  - video: video_2
+    start: 0
+    end: 125
+  - video: video_2
+    start: 2870
+    end: 3020
+  - video: video_1
+    start: 0
+    end: 150
+- query: a person wearing red
+  type: hard
+  truth:
+  - video: video_2
+    start: 840
+    end: 905
+  - video: video_2
+    start: 1059
+    end: 1145
+  - video: video_2
+    start: 1495
+    end: 1735
+  - video: video_2
+    start: 2695
+    end: 2800
+  - video: video_3
+    start: 370
+    end: 600
+  - video: video_6
+    start: 1423
+    end: 1700
+  - video: video_6
+    start: 1800
+    end: 1850
+  - video: video_6
+    start: 2033
+    end: 2225
+- query: a license plate is visible — what does it say?
+  type: hard
+  truth:
+  - video: video_3
+    start: 60
+    end: 95
+  - video: video_3
+    start: 1490
+    end: 1790
+  - video: video_3
+    start: 1850
+    end: 1885
+  - video: video_9
+    start: 73
+    end: 235
+  - video: video_9
+    start: 495
+    end: 665
+  - video: video_16
+    start: 5
+    end: 15
+  - video: video_16
+    start: 298
+    end: 333
+  - video: video_8
+    start: 1345
+    end: 1375
+  - video: video_8
+    start: 1863
+    end: 1907
+  - video: video_6
+    start: 1500
+    end: 1698
+  - video: video_5
+    start: 124
+    end: 147
+  - video: video_5
+    start: 898
+    end: 965
+- query: someone raises their voice in anger
+  type: hard
+  truth:
+  - video: video_4
+    start: 0
+    end: 180
+  - video: video_4
+    start: 415
+    end: 465
+  - video: video_2
+    start: 725
+    end: 755
+  - video: video_5
+    start: 1743
+    end: 1820
+  - video: video_5
+    start: 2998
+    end: 3308
+  - video: video_13
+    start: 30
+    end: 167
+  - video: video_13
+    start: 298
+    end: 368
+  - video: video_10
+    start: 1260
+    end: 1332
+  - video: video_11
+    start: 0
+    end: 95
+- query: a woman in red clothing being handcuffed
+  type: hard
+  truth:
+  - video: video_2
+    start: 2745
+    end: 2795
+  - video: video_2
+    start: 540
+    end: 590
+- query: field sobriety test on a person who is not in handcuffs
+  type: hard
+  truth:
+  - video: video_1
+    start: 390
+    end: 930
+  - video: video_2
+    start: 300
+    end: 540
+  - video: video_3
+    start: 1500
+    end: 1905
+  - video: video_5
+    start: 1013
+    end: 1743
+- query: a suspect fleeing on foot being chased
+  type: hard
+  truth:
+  - video: video_13
+    start: 45
+    end: 85
+  - video: video_8
+    start: 25
+    end: 65
+- query: a vehicle on fire
+  type: hard
+  truth:
+  - video: video_11
+    start: 0
+    end: 120
+  - video: video_12
+    start: 0
+    end: 90
+- query: a traffic stop in daylight
+  type: hard
+  truth:
+  - video: video_16
+    start: 0
+    end: 150
+- query: gunshots being fired
+  type: no_answer
+  truth: []
+- query: a K9 unit dog searching a vehicle
+  type: no_answer
+  truth: []
+- query: an officer performing CPR
+  type: no_answer
+  truth: []
+- query: snow falling at the scene
+  type: no_answer
+  truth: []

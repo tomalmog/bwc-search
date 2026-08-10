@@ -34,7 +34,10 @@ Does this segment ACTUALLY match the query? Judge the query on its own terms:
 - A visual query needs visual evidence; a spoken/audio query is satisfied by the transcript
   alone — do not demand visual proof of something said.
 - Be strict about look-alikes: hands held behind a back is not handcuffing unless cuffs are
-  visible; radio audio is not a person shouting on scene.
+  visible; radio audio is not a person shouting on scene; slang in the transcript is not the
+  literal thing (e.g. "snow"/"ice" as drug slang is not weather).
+- If the frames are too dark, blurry, or ambiguous to POSITIVELY confirm a visual query,
+  answer false — night glare and compression noise are not evidence.
 Reply with JSON only:
 {{"match": true/false, "confidence": 0.0-1.0, "reason": "one sentence citing what you see/hear"}}
 """
