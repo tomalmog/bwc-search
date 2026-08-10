@@ -138,51 +138,68 @@ captioning (~$0.30/video-hour), planning (~fractions of a cent/query) and verifi
 
 ## Evaluation
 
-19 labeled queries over the 4-video corpus ([eval/queries.yaml](eval/queries.yaml)): 7 easy
-(dominant-modality), 7 hard (visual actions, cross-modal binding, negation, prosody, OCR), and
-5 no-answer queries where the correct output is *nothing*. Ground truth spans labeled from
-transcripts/captions with visual spot-checks. A hit = tIoU ≥ 0.3, or prediction midpoint inside
-truth, or a ≤2-min prediction covering ≥70% of the truth span. Run it: `uv run bwc eval`.
+21 labeled queries over the **13-video, ~8-hour corpus** ([eval/queries.yaml](eval/queries.yaml)):
+7 easy (dominant-modality), 10 hard (visual actions, cross-modal binding, negation, prosody,
+OCR, look-alike-rich), and 4 no-answer queries where the correct output is *nothing* — each
+seeded with a real distractor (first aid that isn't CPR, a K-9 *joke* with no dog, cocaine
+slang for "snow"). 67 ground-truth spans labeled from transcripts/captions with visual
+spot-checks. A hit = tIoU ≥ 0.3, or prediction midpoint inside truth, or a ≤2-min prediction
+covering ≥70% of the truth span. Run it: `uv run bwc eval`.
 
-| Config (one YAML swap each) | P@1 | Hit@5 | MRR | Abstention acc | False abstain |
-|---|---|---|---|---|---|
-| **Full: hybrid + planner + VLM verify** | **0.929** | **0.929** | 0.93 | **5/5** | 0 |
-| No verifier (`reranker: noop`) | 0.571 | 0.857 | 0.67 | 0/5 | 0 |
-| Transcript-only baseline | 0.214 | 0.500 | 0.31 | 0/5 | 0 |
+| Config (one YAML swap each) | P@1 | Hit@5 | Abstention acc | False abstain |
+|---|---|---|---|---|
+| **Full: hybrid + planner + VLM verify** | **0.88** (0.77-0.88 over 3 runs) | 0.88-0.94 | **12/12** | **0** |
+| No verifier (`reranker: noop`) | 0.59 | 0.88 | 0/4 | 0 |
+| Transcript-only baseline | 0.18 | 0.59 | 0/4 | 0 |
 
-What the ablation shows: transcript-only — which is what most bodycam tooling ships — answers
-1 in 5 of these queries; adding the visual/caption/audio indexes with rank fusion triples that;
-the verifier adds the final ~+25 points of P@1 *and* is the only config that can abstain
-(5/5 correct empties on no-answer queries, at zero false-abstain cost).
+The ablation is the argument: transcript-only — what most deployed bodycam tooling does —
+answers 1 in 6 of these queries. Multi-index retrieval with rank fusion triples that. The
+verifier adds ~30 more points of P@1 *and* is the only configuration that can correctly return
+nothing (12/12 across runs, with zero false abstains).
 
-**Hard queries that pass**: license plate reading ("226069"), the red-clothing+handcuffing
-conjunction (finds video_2's woman, rejects video_3's red-hoodie man — attribute binding that
-embeddings provably can't do), "sobriety test while NOT handcuffed" (explicit negation),
-"raises their voice" (prosody — transcript text alone can't answer it), horseback patrol
-(purely visual, never spoken).
+**Hard queries that pass**: license plate reading ("226069"), red-clothing+handcuffing
+conjunction (finds video_2's woman, rejects video_3's red-hoodie man — attribute binding
+embeddings provably can't do), explicit negation ("sobriety test while NOT handcuffed"),
+prosody ("raises their voice" — the text of shouting reads like the text of talking), purely
+visual queries (horseback patrol, vehicle fire — never spoken aloud), and a 10-second foot
+pursuit verified from motion blur + captions + "get on the ground" commands.
 
-**The remaining failure** (kept, not patched around): *"breathalyzer test result is announced"*
-misses — the officer never says "breathalyzer" or "result"; she says "This is 0.249." The
-caption chunk covering the test ends seconds before the announcement, and top candidates drift
-to other breath-test moments (video_2's Intoximeter room). The general fix is domain synonym
-expansion in the planner (breathalyzer → PBT/Intoximeter/point-oh) — noted as future work
-rather than special-cased.
+**Persistent failures** (kept, not patched around):
+- *"Breathalyzer test result is announced"* — nobody says "breathalyzer" or "result"; the
+  officer says "This is 0.249." Vocabulary mismatch between query and evidence; the general
+  fix is domain synonym expansion in the planner, noted as future work.
+- *"Vehicle pulled over at night"* — rank 1 goes to an accident scene: officer + civilian
+  beside a sedan on a dark highway shoulder, visually indistinguishable from a stop. Rejecting
+  it needs event-level context ("no stop was initiated"), not pixels. The true stops sit at
+  ranks 2-5.
 
-**Honest caveats**: n=14 answerable queries, so single-run numbers move ±1 query (~7 points)
-between runs — the verifier's frame sampling and the planner's decomposition are not perfectly
-deterministic across runs. The eval set doubled as the development set (three verifier/planner
-fixes came from inspecting its failures — including two ground-truth labels I had wrong and
-corrected against source captions); there is no held-out set at this corpus size. Numbers here
-are the final run, not the best of several: earlier runs scored P@1 0.714-0.857.
+**Failure classes found by this eval and fixed during development** — each fix is general,
+not query-specific: slang collisions ("snow" → cocaine reference approved off night glare →
+verifier slang + low-visibility rules); 1-second sliver answers (→ 20s minimum segment
+width); caption lighting stored as metadata invisible to retrieval (→ indexed lighting tags);
+brief actions falling between 0.5fps frame samples (→ padded frame windows + caption hints
+with an explicit "frames contradicting ≠ frames not showing" rule).
+
+**Honest caveats**: n=17 answerable queries; single-run P@1 moves ±1-2 queries between runs
+(the verifier and planner are not perfectly deterministic), hence the reported range over
+three identical-config runs. The eval set doubled as the development set — several fixes above
+came from inspecting its failures, and ground truth was corrected against source
+captions/transcripts when the system found true instances my labels had missed (a real
+labeling hazard: tripling the corpus invalidated single-corpus labels). There is no held-out
+set at this scale. "Plate visible" truth is necessarily under-labeled — plates are visible
+through much of any traffic stop; labels mark plate-read moments.
 
 ## Costs, and what changes at Code Four scale
 
-| Stage | This corpus (~2.6 hr) | At 10,000 hr |
+| Stage | This corpus (13 videos, ~8 hr) | At 10,000 hr |
 |---|---|---|
-| Transcription (local mlx-whisper) | $0, ~20 min | GPU fleet or hosted ASR ~$400 (Whisper-turbo via API) |
-| Frame embeddings (local SigLIP2) | $0, ~15 min | ~$100s of GPU-hours, embarrassingly parallel |
-| VLM captions (Gemini 3 Flash) | ~$1.50 | ~$3-5k one-time (or ~$1k with flash-lite) |
+| Transcription (local mlx-whisper) | $0, ~55 min | GPU fleet or hosted ASR ~$400 (Whisper-turbo via API) |
+| Frame embeddings (local SigLIP2) | $0, ~35 min | ~$100s of GPU-hours, embarrassingly parallel |
+| VLM captions (Gemini 3 Flash) | ~$4.50 | ~$3-5k one-time (or ~$1k with flash-lite) |
 | Query (plan + verify) | ~$0.03/query | unchanged — per-query cost is independent of corpus size |
+
+Total spent building and evaluating this project, including every eval run and dead end:
+**under $10 of the $100 credit.**
 
 The expensive thing at scale is ingest, which is one-time and embarrassingly parallel; queries
 stay cheap because verification only ever touches top-k. That asymmetry is the point of the
