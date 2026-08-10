@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import typer
@@ -40,12 +41,23 @@ def search(
     config: Path = typer.Option(None, "--config", "-c"),
     no_plan: bool = typer.Option(False, "--no-plan", help="Skip LLM query planning"),
     no_verify: bool = typer.Option(False, "--no-verify", help="Skip VLM verification"),
+    deep: bool = typer.Option(False, "--deep", help="Agentic search: iterative tool-use "
+                              "over the indexes for hard/multi-hop queries (slower)"),
 ):
     """Search the indexed corpus with a natural-language query."""
-    from .search import search as run_search
-
     system = System(load_config(config))
-    segments, meta = run_search(system, query, k=k, plan=not no_plan, verify=not no_verify)
+    if deep:
+        from .agent import deep_search
+
+        segments, meta = deep_search(system, query, k=k)
+        console.print(f"[dim]agent: {meta['steps']} tool calls[/]")
+        for step in meta["trace"]:
+            args = {k2: v for k2, v in step["args"].items() if k2 != "segments"}
+            console.print(f"  [dim]{step['tool']}({json.dumps(args)[1:-1][:90]})[/]")
+    else:
+        from .search import search as run_search
+
+        segments, meta = run_search(system, query, k=k, plan=not no_plan, verify=not no_verify)
 
     if plan := meta.get("plan"):
         subs = ", ".join(f"[{s['modality']}] {s['text']}" for s in plan["subqueries"])
