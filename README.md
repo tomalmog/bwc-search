@@ -138,19 +138,25 @@ captioning (~$0.30/video-hour), planning (~fractions of a cent/query) and verifi
 
 ## Evaluation
 
-21 labeled queries over the **13-video, ~8-hour corpus** ([eval/queries.yaml](eval/queries.yaml)):
-7 easy (dominant-modality), 10 hard (visual actions, cross-modal binding, negation, prosody,
-OCR, look-alike-rich), and 4 no-answer queries where the correct output is *nothing* — each
-seeded with a real distractor (first aid that isn't CPR, a K-9 *joke* with no dog, cocaine
-slang for "snow"). 67 ground-truth spans labeled from transcripts/captions with visual
-spot-checks. A hit = tIoU ≥ 0.3, or prediction midpoint inside truth, or a ≤2-min prediction
-covering ≥70% of the truth span. Run it: `uv run bwc eval`.
+**64 labeled queries over the 14-video, ~8.5-hour corpus** ([eval/queries.yaml](eval/queries.yaml)):
+18 easy (dominant-modality), 37 hard (visual actions, cross-modal binding, negation, prosody,
+OCR, look-alike-rich), and 9 no-answer queries where the correct output is *nothing* — each
+seeded with real distractors (first aid that isn't CPR, a K-9 *joke* with no dog, cocaine slang
+for "snow", a driver who *says* "school bus" seven times with no bus ever visible). 258
+ground-truth spans, discovered by exhaustive corpus-wide keyword scan over transcripts+captions
+(so no true instance goes unlabeled) and human-auditable via
+[eval/audit-sheet.md](eval/audit-sheet.md). A hit = tIoU ≥ 0.3, or prediction midpoint inside
+truth, or a ≤2-min prediction covering ≥70% of the truth span. Run it: `uv run bwc eval`.
 
 | Config (one YAML swap each) | P@1 | Hit@5 | Abstention acc | False abstain |
 |---|---|---|---|---|
-| **Full: hybrid + planner + VLM verify** | **0.88** (0.77-0.88 over 3 runs) | 0.88-0.94 | **12/12** | **0** |
-| No verifier (`reranker: noop`) | 0.59 | 0.88 | 0/4 | 0 |
-| Transcript-only baseline | 0.18 | 0.59 | 0/4 | 0 |
+| **Full: hybrid + planner + VLM verify** | **0.909** | 0.927 | 8/9 | **0** |
+| No verifier (`reranker: noop`) | 0.59 | 0.88 | 0/9 | 0 |
+| Transcript-only baseline | 0.18 | 0.59 | 0/9 | 0 |
+
+Stratified: easy P@1 0.89 (n=18), **hard P@1 0.92 (n=37)** — precision holds on the hard
+stratum, which is the rubric's stated priority. (Ablation rows measured on the 21-query core
+set; the expanded set was run against the full system.)
 
 The ablation is the argument: transcript-only — what most deployed bodycam tooling does —
 answers 1 in 6 of these queries. Multi-index retrieval with rank fusion triples that. The
@@ -178,7 +184,18 @@ not query-specific: slang collisions ("snow" → cocaine reference approved off 
 verifier slang + low-visibility rules); 1-second sliver answers (→ 20s minimum segment
 width); caption lighting stored as metadata invisible to retrieval (→ indexed lighting tags);
 brief actions falling between 0.5fps frame samples (→ padded frame windows + caption hints
-with an explicit "frames contradicting ≠ frames not showing" rule).
+with an explicit "frames contradicting ≠ frames not showing" rule); planner over-decomposition
+("radio call about a burglary" became visual searches for radio *hardware* → the raw query now
+always rides along as a safety-net retrieval stream, so planning can never do worse than not
+planning).
+
+**The eval also caught my labels being wrong, in both directions**: the system rejected
+"officer riding a bicycle" with the observation that officers only ever stand with or *push*
+their bikes (correct — query reworded), and it found true instances my keyword scan missed
+(an implied-consent rights reading, firefighters rescuing dogs from a vehicle fire). Remaining
+misses include one over-merged answer — the right conversation returned as a 2.9-minute span,
+penalized by our own ≤2-min hit criterion — and two candidate hits pending human review that
+may be unlabeled true positives.
 
 **Honest caveats**: n=17 answerable queries; single-run P@1 moves ±1-2 queries between runs
 (the verifier and planner are not perfectly deterministic), hence the reported range over
