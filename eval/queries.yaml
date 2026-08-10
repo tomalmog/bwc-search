@@ -210,7 +210,7 @@ queries:
     start: 4290
     end: 4510
   - video: video_5
-    start: 5695
+    start: 5580
     end: 5755
 - query: a woman in red clothing being handcuffed
   type: hard
