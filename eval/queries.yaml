@@ -95,6 +95,9 @@ queries:
   - video: video_5
     start: 1743
     end: 1820
+  - video: video_14
+    start: 185
+    end: 225
 - query: a vehicle being pulled over at night
   type: hard
   truth:
@@ -212,6 +215,9 @@ queries:
   - video: video_5
     start: 5580
     end: 5755
+  - video: video_14
+    start: 405
+    end: 450
 - query: a woman in red clothing being handcuffed
   type: hard
   truth:
