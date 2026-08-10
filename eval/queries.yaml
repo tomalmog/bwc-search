@@ -206,6 +206,12 @@ queries:
   - video: video_5
     start: 6270
     end: 6700
+  - video: video_5
+    start: 4290
+    end: 4510
+  - video: video_5
+    start: 5695
+    end: 5755
 - query: a woman in red clothing being handcuffed
   type: hard
   truth:

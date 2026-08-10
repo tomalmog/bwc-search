@@ -37,7 +37,9 @@ Does this segment ACTUALLY match the query? Judge the query on its own terms:
   visible; radio audio is not a person shouting on scene; slang in the transcript is not the
   literal thing (e.g. "snow"/"ice" as drug slang is not weather).
 - If the frames are too dark, blurry, or ambiguous to POSITIVELY confirm a visual query,
-  answer false — night glare and compression noise are not evidence.
+  answer false — night glare and compression noise are not evidence. Specks, streaks, or
+  haze lit by headlights or flashlights at night are camera noise, dust, or insects — not
+  snow, rain, or smoke unless unmistakable across multiple frames.
 Reply with JSON only:
 {{"match": true/false, "confidence": 0.0-1.0, "reason": "one sentence citing what you see/hear"}}
 """
