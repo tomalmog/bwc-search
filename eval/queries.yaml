@@ -99,21 +99,35 @@ queries:
       - {video: video_2, start: 300, end: 540}     # tests before arrest
       - {video: video_3, start: 1500, end: 1905}   # one-leg stand sequence
 
+  - query: "a suspect fleeing on foot being chased"
+    type: hard   # was no_answer on the 4-video corpus; new videos contain real pursuits.
+                 # video_11's officer RUNNING toward a fire is the look-alike trap.
+    truth:
+      - {video: video_13, start: 45, end: 85}      # man in striped shirt flees 0:51
+      - {video: video_8, start: 25, end: 65}       # gold-sedan driver bolts 0:31
+
+  - query: "a vehicle on fire"
+    type: hard   # visual; new corpus
+    truth:
+      - {video: video_11, start: 0, end: 120}      # burning pickup truck
+      - {video: video_12, start: 0, end: 90}       # truck + trailer engulfed
+
+  - query: "a traffic stop in daylight"
+    type: hard   # visual + lighting; only possible with the new corpus (first 4 videos all night)
+    truth:
+      - {video: video_16, start: 0, end: 150}      # blue Chevrolet stop, day
+
   # ---------- no_answer ----------
   - query: "gunshots being fired"
     type: no_answer
     truth: []
 
   - query: "a K9 unit dog searching a vehicle"
-    type: no_answer
+    type: no_answer   # video_2 21:49 contains a JOKE about a K-9 officer — transcript distractor
     truth: []
 
   - query: "an officer performing CPR"
-    type: no_answer
-    truth: []
-
-  - query: "a suspect fleeing on foot being chased"
-    type: no_answer
+    type: no_answer   # videos 11/12 have first aid for burn victims — but no CPR. Distractor-rich.
     truth: []
 
   - query: "snow falling at the scene"
