@@ -424,7 +424,7 @@ queries:
   truth:
   - video: video_4
     start: 741
-    end: 768
+    end: 835
 - query: a person in custody asks for a lawyer
   type: hard
   truth:
@@ -470,6 +470,9 @@ queries:
   - video: video_5
     start: 6078
     end: 6185
+  - video: video_2
+    start: 1470
+    end: 1600
 - query: someone counting out loud during a balance test
   type: hard
   truth:
@@ -488,7 +491,10 @@ queries:
   - video: video_5
     start: 1654
     end: 1683
-- query: an officer riding a bicycle
+  - video: video_1
+    start: 590
+    end: 690
+- query: police bicycle officers with their bikes
   type: hard
   truth:
   - video: video_4
@@ -923,6 +929,9 @@ queries:
   - video: video_12
     start: 44
     end: 69
+  - video: video_12
+    start: 540
+    end: 655
 - query: a police helicopter overhead
   type: no_answer
   truth: []

@@ -67,6 +67,10 @@ def plan_query(system: System, query: str) -> QueryPlan:
         plan = QueryPlan.model_validate(data)
         if not plan.subqueries:
             raise ValueError("empty plan")
+        # Safety net: the raw query always rides along as its own stream, so an
+        # over-clever decomposition (e.g. "radio call about a burglary" turned into
+        # visual queries about radio hardware) can never lose the plain lexical match.
+        plan.subqueries.append(SubQuery(text=query, modality="any"))
         return plan
     except Exception:
         # Planner failure must never break search: fall back to the raw query.
