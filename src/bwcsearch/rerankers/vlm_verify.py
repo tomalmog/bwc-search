@@ -79,7 +79,7 @@ class VLMVerifyReranker:
         checks = ""
         if self.checks:
             checks = "Conditions that must ALL hold:\n" + "\n".join(f"- {c}" for c in self.checks) + "\n"
-        caption_docs = [d for d in seg.evidence if d.modality in ("caption", "audio_event")]
+        caption_docs = self._captions_overlapping(seg)
         captions = ""
         if caption_docs:
             # Sampled frames can miss short-lived detail (a legible plate, a brief
@@ -87,8 +87,11 @@ class VLMVerifyReranker:
             # catch. Hints only — the captioner can also hallucinate.
             captions = (
                 "Machine-generated descriptions of this span from full-video analysis "
-                "(hints only — they may contain errors; prefer frames and transcript "
-                "when they conflict):\n"
+                "(hints only — they may contain errors; if frames CONTRADICT a description, "
+                "trust the frames. But frames here are sparse samples: a brief action can fall "
+                "between them, so a description explicitly reporting the queried event, "
+                "uncontradicted by frames or transcript, supports a match at moderate "
+                "confidence):\n"
                 + "\n".join(f"- [{d.timespan()}] {d.text[:300]}" for d in caption_docs[:6])
                 + "\n"
             )
@@ -102,6 +105,21 @@ class VLMVerifyReranker:
         return {"match": bool(data.get("match")),
                 "confidence": float(data.get("confidence", 0.0)),
                 "reason": str(data.get("reason", ""))}
+
+    def _captions_overlapping(self, seg: Segment, pad_s: float = 10.0):
+        """All caption/audio-event docs overlapping the span, from the store —
+        the retrieval cluster's evidence subset can miss the one caption that
+        describes the event (e.g. a 10s foot pursuit inside a 20s segment)."""
+        from pathlib import Path
+
+        from ..store import DocStore
+
+        if not hasattr(self, "_docs"):
+            self._docs = DocStore(Path(self.data_dir) / "docs.jsonl")
+        t0, t1 = seg.t_start - pad_s, seg.t_end + pad_s
+        docs = [d for d in self._docs.by_modality("caption", "audio_event")
+                if d.video_id == seg.video_id and d.t_end > t0 and d.t_start < t1]
+        return sorted(docs, key=lambda d: d.t_start)
 
     def _transcript_context(self, seg: Segment, pad_s: float = 20.0) -> str:
         """Transcript of the segment plus `pad_s` of surroundings, from the doc
@@ -123,18 +141,17 @@ class VLMVerifyReranker:
         """Prefer frames already extracted at ingest; they carry exact timestamps."""
         from pathlib import Path
 
-        frame_docs = [d for d in seg.evidence if d.modality == "frame" and "path" in d.extra]
-        paths = [Path(d.extra["path"]) for d in frame_docs if Path(d.extra["path"]).exists()]
-        if not paths:
-            # Fall back to any ingested frames of this video within the span
-            candidates = sorted(
-                (Path(self.data_dir) / "cache").glob(f"{seg.video_id}/frames-*/jpg/frame_*.jpg")
-            )
-            fps_guess = 0.5
-            paths = [
-                p for p in candidates
-                if seg.t_start <= (int(p.stem.split("_")[1]) - 1) / fps_guess <= seg.t_end
-            ]
+        # Sample from a padded window: a short action (foot pursuit, a thrown punch)
+        # can sit right at the segment edge and between sparse samples.
+        pad = 10.0
+        candidates = sorted(
+            (Path(self.data_dir) / "cache").glob(f"{seg.video_id}/frames-*/jpg/frame_*.jpg")
+        )
+        fps_guess = 0.5
+        paths = [
+            p for p in candidates
+            if seg.t_start - pad <= (int(p.stem.split("_")[1]) - 1) / fps_guess <= seg.t_end + pad
+        ]
         if len(paths) > self.max_frames:
             step = len(paths) / self.max_frames
             paths = [paths[int(i * step)] for i in range(self.max_frames)]
