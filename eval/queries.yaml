@@ -203,6 +203,9 @@ queries:
   - video: video_11
     start: 0
     end: 95
+  - video: video_5
+    start: 6270
+    end: 6700
 - query: a woman in red clothing being handcuffed
   type: hard
   truth:

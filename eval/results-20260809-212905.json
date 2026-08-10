@@ -1,0 +1,247 @@
+{
+  "metrics": {
+    "P@1": 0.7058823529411765,
+    "Hit@5": 0.8235294117647058,
+    "MRR": 0.7647058823529411,
+    "abstention_acc": 1.0,
+    "false_abstain_rate": 0.058823529411764705
+  },
+  "per_query": [
+    {
+      "query": "officer reads someone their Miranda rights",
+      "type": "easy",
+      "expected": "video_1 2:20-2:55; video_1 23:05-24:10; video_13 9:30-10:05; video_6 24:03-25:00",
+      "got": "video_13 9:27-9:47",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "breathalyzer test result is announced",
+      "type": "easy",
+      "expected": "video_1 15:30-16:25",
+      "got": "video_5 1:55:00-1:55:50",
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "rr": 0.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "officer introduces himself as Officer Smith",
+      "type": "easy",
+      "expected": "video_2 0:00-0:30; video_2 10:05-10:30",
+      "got": "video_2 10:04-10:24",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "instructions for the one leg stand test",
+      "type": "easy",
+      "expected": "video_3 27:25-29:20; video_5 26:57-28:45",
+      "got": "video_3 27:32-29:22",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "someone says they have never been handcuffed before",
+      "type": "easy",
+      "expected": "video_1 6:05-6:25",
+      "got": "video_1 6:03-6:23",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "radio call about transporting a female",
+      "type": "easy",
+      "expected": "video_1 18:48-19:15",
+      "got": "video_1 18:51-19:11",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "officer explains the receipt for a surrendered license",
+      "type": "easy",
+      "expected": "video_2 40:55-41:45; video_5 2:06:40-2:09:45",
+      "got": "video_5 2:07:21-2:07:41",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a person being handcuffed",
+      "type": "hard",
+      "expected": "video_1 15:45-16:35; video_1 21:05-21:40; video_2 9:00-9:50; video_2 45:45-46:35; video_3 1:08-1:50; video_3 39:00-41:25; video_4 3:15-3:55; video_16 3:10-4:25; video_13 1:00-2:10; video_8 6:15-7:00; video_5 29:03-30:20",
+      "got": "video_3 40:57-41:17",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a vehicle being pulled over at night",
+      "type": "hard",
+      "expected": "video_2 0:00-2:05; video_2 47:50-50:20; video_1 0:00-2:30",
+      "got": "video_5 34:43-35:03",
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "rr": 0.5,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a person wearing red",
+      "type": "hard",
+      "expected": "video_2 14:00-15:05; video_2 17:39-19:05; video_2 24:55-28:55; video_2 44:55-46:40; video_3 6:10-10:00; video_6 23:43-28:20; video_6 30:00-30:50; video_6 33:53-37:05",
+      "got": "video_6 34:14-34:34",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a license plate is visible \u2014 what does it say?",
+      "type": "hard",
+      "expected": "video_3 1:00-1:35; video_3 24:50-29:50; video_3 30:50-31:25; video_9 1:13-3:55; video_9 8:15-11:05; video_16 0:05-0:15; video_16 4:58-5:33; video_8 22:25-22:55; video_8 31:03-31:47; video_6 25:00-28:18; video_5 2:04-2:27; video_5 14:58-16:05",
+      "got": "video_5 2:11-2:31",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "someone raises their voice in anger",
+      "type": "hard",
+      "expected": "video_4 0:00-3:00; video_4 6:55-7:45; video_2 12:05-12:35; video_5 29:03-30:20; video_5 49:58-55:08; video_13 0:30-2:47; video_13 4:58-6:08; video_10 21:00-22:12; video_11 0:00-1:35",
+      "got": "video_5 1:49:58-1:50:18",
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "rr": 0.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a woman in red clothing being handcuffed",
+      "type": "hard",
+      "expected": "video_2 45:45-46:35; video_2 9:00-9:50",
+      "got": "video_2 45:52-46:18",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "field sobriety test on a person who is not in handcuffs",
+      "type": "hard",
+      "expected": "video_1 6:30-15:30; video_2 5:00-9:00; video_3 25:00-31:45; video_5 16:53-29:03",
+      "got": "video_1 7:28-10:00",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a suspect fleeing on foot being chased",
+      "type": "hard",
+      "expected": "video_13 0:45-1:25; video_8 0:25-1:05",
+      "got": "(abstain)",
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "rr": 0.0,
+      "correct_abstain": null,
+      "abstained": true
+    },
+    {
+      "query": "a vehicle on fire",
+      "type": "hard",
+      "expected": "video_11 0:00-2:00; video_12 0:00-1:30",
+      "got": "video_11 0:07-0:32",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": 1.0,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "a traffic stop in daylight",
+      "type": "hard",
+      "expected": "video_16 0:00-2:30",
+      "got": "video_5 9:25-9:45",
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "rr": 0.5,
+      "correct_abstain": null,
+      "abstained": false
+    },
+    {
+      "query": "gunshots being fired",
+      "type": "no_answer",
+      "expected": "(abstain)",
+      "got": "(abstain)",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": null,
+      "correct_abstain": 1.0,
+      "abstained": true
+    },
+    {
+      "query": "a K9 unit dog searching a vehicle",
+      "type": "no_answer",
+      "expected": "(abstain)",
+      "got": "(abstain)",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": null,
+      "correct_abstain": 1.0,
+      "abstained": true
+    },
+    {
+      "query": "an officer performing CPR",
+      "type": "no_answer",
+      "expected": "(abstain)",
+      "got": "(abstain)",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": null,
+      "correct_abstain": 1.0,
+      "abstained": true
+    },
+    {
+      "query": "snow falling at the scene",
+      "type": "no_answer",
+      "expected": "(abstain)",
+      "got": "(abstain)",
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "rr": null,
+      "correct_abstain": 1.0,
+      "abstained": true
+    }
+  ],
+  "config": {
+    "plan": true,
+    "verify": true
+  },
+  "timestamp": "2026-08-09 21:29"
+}

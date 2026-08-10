@@ -76,8 +76,11 @@ class VLMCaptioner:
                 continue
             attrs = {k: ev.get(k) for k in ("action", "people", "vehicles", "objects",
                                             "plates", "lighting", "audio") if ev.get(k)}
+            # Lighting goes into the text as a tag so "at night"/"daylight" queries
+            # can retrieve on it — metadata-only fields are invisible to BM25/dense.
             searchable = " | ".join(
                 [desc]
+                + ([f"[{attrs['lighting']} scene]"] if attrs.get("lighting") else [])
                 + [str(v) for k, v in attrs.items() if k != "lighting"]
             )
             docs.append(Doc(
