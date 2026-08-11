@@ -133,7 +133,7 @@ uv run bwc eval -c configs/transcript-only.yaml              # ablation baseline
 ```
 
 Local models (Whisper, SigLIP2, CLAP, bge) run on Apple Silicon / CPU; the only API usage is
-captioning (≈$0.30/video-hour), planning (~fractions of a cent/query) and verification
+captioning (≈$0.30/video-hour), planning (fractions of a cent/query) and verification
 (≈$0.02/query) via the provided OpenRouter key.
 
 ## Evaluation
