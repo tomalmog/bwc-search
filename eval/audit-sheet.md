@@ -1,6 +1,6 @@
 # Ground-truth audit sheet
 
-Open the video at the timestamp, watch ~20s, tick if the description matches.
+Open the video at the timestamp, watch ≈20s, tick if the description matches.
 
 ## "officer reads someone their Miranda rights"  (easy)
 - [ ] **video_1 2:20-2:55** — The officer informs the woman she is under arrest and begins the process of securing her while another officer  · says: "one will be appointed to represent you before questioning if you wish."

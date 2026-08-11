@@ -16,7 +16,7 @@ $ bwc search "man claiming to be a police officer"
 ## The one idea everything follows from
 
 Hour-scale video search fails at *finding* moments, not *recognizing* them. Benchmarks on
-hour-long video attribute ~85% of failures to search, not perception; a monolithic
+hour-long video attribute ≈85% of failures to search, not perception; a monolithic
 "watch everything" VLM collapses on temporal grounding, while cheap-retrieval-then-VLM-
 verification recovers most of it ([ExtremeWhenBench 2026](https://arxiv.org/html/2606.12300v1)).
 Even frontier VLMs mislocalize timestamps on long video. So this system is built on three rules:
@@ -72,8 +72,8 @@ Every box on a seam is swappable via config (see [Hotswappability](#hotswappabil
   [NegBench](https://arxiv.org/abs/2501.09425)); and *only explicit negations count* — an early
   version inferred "impersonator ⇒ must not be uniformed" and rejected everything, because
   bodycam footage always has a uniformed officer in frame.
-- **Fusion is by rank (RRF), never score** — BM25's unbounded scores and cosine's ~[0,1] are
-  incomparable; ranks fuse cleanly with zero normalization.
+- **Fusion is by rank (RRF), never score** — BM25's unbounded scores and cosine's [0,1]-ish
+  scale are incomparable; ranks fuse cleanly with zero normalization.
 - The **verifier** sees up to 6 real frames plus ±20s of transcript per candidate and returns
   match/confidence/reason. It is the answer to every embedding failure mode at once: negation,
   attribute binding (red *shirt* vs red *car*), look-alikes (hands behind back ≠ handcuffed),
@@ -107,7 +107,7 @@ The guarantees behind that claim:
 - **Contract tests are parametrized over the registry** (`tests/test_contracts.py`): every
   registered retriever passes the same behavioral assertions, so a swap can't silently break
   the contract.
-- **Content-hash stage caching** (DVC-style, ~40 lines): each stage's output dir is keyed by
+- **Content-hash stage caching** (DVC-style, ≈40 lines): each stage's output dir is keyed by
   (input file, config subtree), so swapping the captioner re-runs captioning — not
   transcription.
 - Scores stay comparable because they don't have to be: `Hit` carries score *and* rank, and
@@ -133,12 +133,12 @@ uv run bwc eval -c configs/transcript-only.yaml              # ablation baseline
 ```
 
 Local models (Whisper, SigLIP2, CLAP, bge) run on Apple Silicon / CPU; the only API usage is
-captioning (~$0.30/video-hour), planning (~fractions of a cent/query) and verification
-(~$0.02/query) via the provided OpenRouter key.
+captioning (≈$0.30/video-hour), planning (~fractions of a cent/query) and verification
+(≈$0.02/query) via the provided OpenRouter key.
 
 ## Evaluation
 
-**64 labeled queries over the 14-video, ~8.5-hour corpus** ([eval/queries.yaml](eval/queries.yaml)):
+**64 labeled queries over the 14-video, ≈8.5-hour corpus** ([eval/queries.yaml](eval/queries.yaml)):
 18 easy (dominant-modality), 37 hard (visual actions, cross-modal binding, negation, prosody,
 OCR, look-alike-rich), and 9 no-answer queries where the correct output is *nothing* — each
 seeded with real distractors (first aid that isn't CPR, a K-9 *joke* with no dog, cocaine slang
@@ -160,7 +160,7 @@ set; the expanded set was run against the full system.)
 
 The ablation is the argument: transcript-only — what most deployed bodycam tooling does —
 answers 1 in 6 of these queries. Multi-index retrieval with rank fusion triples that. The
-verifier adds ~30 more points of P@1 *and* is the only configuration that can correctly return
+verifier adds ≈30 more points of P@1 *and* is the only configuration that can correctly return
 nothing (12/12 across runs, with zero false abstains).
 
 **Hard queries that pass**: license plate reading ("226069"), red-clothing+handcuffing
@@ -208,12 +208,12 @@ through much of any traffic stop; labels mark plate-read moments.
 
 ## Costs, and what changes at Code Four scale
 
-| Stage | This corpus (13 videos, ~8 hr) | At 10,000 hr |
+| Stage | This corpus (13 videos, ≈8 hr) | At 10,000 hr |
 |---|---|---|
-| Transcription (local mlx-whisper) | $0, ~55 min | GPU fleet or hosted ASR ~$400 (Whisper-turbo via API) |
-| Frame embeddings (local SigLIP2) | $0, ~35 min | ~$100s of GPU-hours, embarrassingly parallel |
-| VLM captions (Gemini 3 Flash) | ~$4.50 | ~$3-5k one-time (or ~$1k with flash-lite) |
-| Query (plan + verify) | ~$0.03/query | unchanged — per-query cost is independent of corpus size |
+| Transcription (local mlx-whisper) | $0, ≈55 min | GPU fleet or hosted ASR ≈$400 (Whisper-turbo via API) |
+| Frame embeddings (local SigLIP2) | $0, ≈35 min | ≈$100s of GPU-hours, embarrassingly parallel |
+| VLM captions (Gemini 3 Flash) | ≈$4.50 | ≈$3-5k one-time (or ≈$1k with flash-lite) |
+| Query (plan + verify) | ≈$0.03/query | unchanged — per-query cost is independent of corpus size |
 
 Total spent building and evaluating this project, including every eval run and dead end:
 **under $10 of the $100 credit.**
@@ -257,7 +257,7 @@ though it would make a fine additional `Retriever` backend); *late-interaction v
 retrieval* ([Video-ColBERT](https://arxiv.org/pdf/2503.19009) — right idea, 10-100x index cost
 unjustified at this scale).
 
-**Hype, name-checked** — "long context solves long video" (frontier models score ~40% vs
+**Hype, name-checked** — "long context solves long video" (frontier models score ≈40% vs
 humans' 85% on [HourVideo](https://arxiv.org/abs/2411.04998); scaffolds beat raw context);
 turnkey "aggression detection" from audio (field audio SER doesn't survive contact with wind
 and sirens — this system ships loudness + CLAP signals and lets the verifier judge);
