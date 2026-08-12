@@ -3,6 +3,8 @@ name = "bwc-search"
 version = "0.1.0"
 description = "Natural-language search over body-worn camera footage: hybrid multi-index retrieval with VLM verification"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Tom Almog", email = "tomalmog2@gmail.com" }
 ]
