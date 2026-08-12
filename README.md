@@ -195,7 +195,10 @@ their bikes (correct — query reworded), and it found true instances my keyword
 (an implied-consent rights reading, firefighters rescuing dogs from a vehicle fire). Remaining
 misses include one over-merged answer — the right conversation returned as a 2.9-minute span,
 penalized by our own ≤2-min hit criterion — and two candidate hits pending human review that
-may be unlabeled true positives.
+may be unlabeled true positives. The single abstention failure was resolved by human audit:
+the verifier hallucinated a skateboard into dark night frames (confirmed absent by watching
+the footage) — the honest residual of VLM verification on degraded night video, and the reason
+the audit sheet exists.
 
 **Honest caveats**: n=17 answerable queries; single-run P@1 moves ±1-2 queries between runs
 (the verifier and planner are not perfectly deterministic), hence the reported range over
