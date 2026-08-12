@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import typer
+
+# Silence harmless model-loading noise (transformers 5.x config warnings and
+# weight-loading progress bars) — it drowns the actual results in a terminal.
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 from rich.console import Console
 from rich.panel import Panel
 
