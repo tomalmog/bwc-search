@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-from .openrouter import chat, client, image_part
+from .openrouter import chat, complete, image_part
 from .schema import Doc, Segment
 from .system import System
 
@@ -90,9 +90,8 @@ def deep_search(system: System, query: str, k: int = 5) -> tuple[list[Segment], 
     ]
     trace = []
     for _ in range(MAX_STEPS):
-        resp = client().chat.completions.create(
-            model=model, messages=messages, tools=TOOLS, temperature=0.0, max_tokens=2048,
-        )
+        resp = complete(model, messages, tools=TOOLS, temperature=0.0,
+                       max_tokens=2048)
         msg = resp.choices[0].message
         messages.append(msg.model_dump(exclude_none=True))
         if not msg.tool_calls:
@@ -118,10 +117,8 @@ def deep_search(system: System, query: str, k: int = 5) -> tuple[list[Segment], 
     messages.append({"role": "user", "content":
                      "You are out of investigation budget. Call finish() NOW with the segments "
                      "your evidence best supports (empty only if you truly found nothing)."})
-    resp = client().chat.completions.create(
-        model=model, messages=messages, tools=TOOLS, temperature=0.0, max_tokens=2048,
-        tool_choice={"type": "function", "function": {"name": "finish"}},
-    )
+    resp = complete(model, messages, tools=TOOLS, temperature=0.0, max_tokens=2048,
+                   tool_choice={"type": "function", "function": {"name": "finish"}})
     for call in resp.choices[0].message.tool_calls or []:
         if call.function.name == "finish":
             done = json.loads(call.function.arguments or "{}").get("segments", [])

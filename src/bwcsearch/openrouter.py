@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+import time
 from pathlib import Path
 
 from openai import OpenAI
@@ -19,10 +20,23 @@ def client() -> OpenAI:
     return OpenAI(base_url=BASE_URL, api_key=openrouter_api_key())
 
 
+def complete(model: str, messages: list[dict], retries: int = 3, **kwargs):
+    """chat.completions.create with a guard OpenRouter requires: transient
+    provider errors come back as a 200 whose `choices` is None (the error
+    rides in the body), which the SDK does not raise on. Retry with backoff;
+    raise something actionable instead of a NoneType subscript."""
+    last_err = None
+    for attempt in range(retries):
+        resp = client().chat.completions.create(model=model, messages=messages, **kwargs)
+        if resp.choices:
+            return resp
+        last_err = getattr(resp, "error", None) or "empty choices in response"
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"Model call to {model} failed after {retries} attempts: {last_err}")
+
+
 def chat(model: str, messages: list[dict], temperature: float = 0.0, max_tokens: int = 4096) -> str:
-    resp = client().chat.completions.create(
-        model=model, messages=messages, temperature=temperature, max_tokens=max_tokens
-    )
+    resp = complete(model, messages, temperature=temperature, max_tokens=max_tokens)
     return resp.choices[0].message.content or ""
 
 
