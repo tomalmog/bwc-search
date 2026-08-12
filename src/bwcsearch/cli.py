@@ -43,9 +43,15 @@ def search(
     no_verify: bool = typer.Option(False, "--no-verify", help="Skip VLM verification"),
     deep: bool = typer.Option(False, "--deep", help="Agentic search: iterative tool-use "
                               "over the indexes for hard/multi-hop queries (slower)"),
+    max_frames: int = typer.Option(None, "--max-frames", help="Frames the verifier examines "
+                                   "per candidate (default from config; raise for high-scrutiny "
+                                   "searches at higher cost/latency)"),
 ):
     """Search the indexed corpus with a natural-language query."""
-    system = System(load_config(config))
+    cfg = load_config(config)
+    if max_frames is not None:
+        cfg["reranker"]["max_frames"] = max_frames
+    system = System(cfg)
     if deep:
         from .agent import deep_search
 
